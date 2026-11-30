@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schmelzpunkt – Der Fünfzehnte schlägt zurück</title>
+<meta name="description" content="Lernspiel zur Beistrichsetzung für die Oberstufe">
+<script>
+/* =========================================================================
+   SCHMELZPUNKT – Der Fünfzehnte schlägt zurück
+   Ein Beistrich-Abenteuer für die Oberstufe (Grundlage: Amtliches Regelwerk 2024)
+   =========================================================================
+
+   >>> EINSTELLUNGEN FÜR LEHRKRÄFTE <<<
+   LEHRERCODE: öffnet im Spiel unter „Einstellungen → Lehrerbereich“
+               das Freischalten aller Welten und die Zertifikatsprüfung.
+   ZERTIFIKAT_GEHEIMNIS: wird für die Prüfcodes auf den Zertifikaten verwendet.
+               Wenn du es änderst, werden bereits ausgestellte Prüfcodes ungültig.
+   Hinweis: Beides steht im Quelltext. Wer sehr technikaffin ist, kann es finden –
+   für den Schulalltag reicht es aber gut aus.
+*/
+const LEHRERCODE = "Schmelz27punkt";
+const ZERTIFIKAT_GEHEIMNIS = "schmelzpunkt-rudolfsheim-2026";
+
+/* =========================================================================
+   SATZPOOL – hier kannst du Sätze ändern, löschen oder ergänzen.
+   -------------------------------------------------------------------------
+   • Jede Zeile zwischen den ` ` ist ein Satz. Schreib ihn mit den RICHTIGEN
+     Beistrichen.
+   • ^      Fallen-Stelle: Hier setzen Schüler:innen gern fälschlich einen
+            Beistrich. Direkt an das Wort VOR der Stelle hängen:
+            "Ratten^UND und Kröten"
+            Codes für die Erklärung: ^SP (zwischen Satzgliedern) ^UND (vor und/
+            oder/sowie …) ^ADJ (nicht gleichrangige Adjektive) ^NSU (zwischen
+            gleichrangigen Nebensätzen mit und/oder) ^KONJ (mehrteilige
+            Konjunktion) ^VGL (Vergleich ohne Nebensatz) ^INF (haben/sein/
+            scheinen/brauchen + zu) ^PART (einfaches Partizip) ^APP (enge
+            Apposition) ^DAT (einfache Datumsangabe) ^REL (Präposition
+            gehört zum Relativsatz) ^GRP (Wortgruppe gehört zusammen)
+   • ,#CODE Dieser Beistrich gehört zu einer anderen Regel als das Level,
+            z. B. ",#NS". Ohne #CODE gilt die Regel des Levels.
+   • [CODE] am Zeilenanfang: Regel für den ganzen Satz, z. B. [ANR].
+   • Zeilen, die mit // beginnen, werden ignoriert.
+   • WICHTIG: Nur Sätze verwenden, in denen jeder Beistrich Pflicht ist und
+     an keiner anderen Stelle ein Beistrich erlaubt wäre (also z. B. kein
+     „und“ zwischen zwei vollständigen Hauptsätzen, keine einfachen
+     Infinitive wie „Sie hatte entschieden umzuziehen“, keine vorangestellten
+     Partizipgruppen).
+   Regel-Codes:
+     AUF Aufzählung · GEG entgegenstellende Konjunktion · ANR Anrede
+     AUS Ausruf/Interjektion · BEK Bekräftigung/Stellungnahme · HS Satzreihe
+     NS Konjunktionalsatz · REL Relativsatz · IFS indirekter Fragesatz
+     INF Infinitivgruppe · PART Partizipgruppe · APP Apposition
+     NACH nachgestellte Erläuterung · HER Herausstellung · DIR direkte Rede
+     DAT Orts-/Datums-/Wohnungsangabe · VGL Vergleichssatz
+   ========================================================================= */
+const SATZPOOL = {};
+function LEVEL(id, text) { SATZPOOL[id] = text; }
+
+/* ---------------- WELT 1: Die Kanäle unter der Schmelz ---------------- */
+
+LEVEL("1.1", `
+Im Rucksack lagen ein Schwert, drei Wurstsemmeln^UND und eine Landkarte vom Fünfzehnten.
+Die Heldin packte Kompass, Taschenlampe, Gummistiefel^UND und Kaugummi ein.
+Im Kanal riecht es nach Moder, nach Schimmel^UND und nach alten Käsekrainern.
+Ratten, Kröten, Spinnen^UND und Fledermäuse leben unter der Schmelz.
+Der Gang^SP war lang, dunkel, feucht^UND und unheimlich.
+Ein feuchter, finsterer Tunnel^SP führte zum Wienfluss.
+Die Monster stehlen Beistriche, Punkte^UND und manchmal sogar Fragezeichen.
+Am Meiselmarkt kauft Interpunktia Kräuter, Kerzen^UND und eingelegte Gurken.
+Wir brauchen Mut, Geduld^UND sowie eine gute Taschenlampe.
+Die Kanalratte quiekte, fauchte, kratzte^UND und biss.
+Wir gehen links, dann rechts, dann geradeaus.
+Die Kröte^SP hatte grüne, warzige, glitschige Haut.
+Im Schlamm fanden wir einen Schlüssel, eine Münze, einen Schuh^UND und eine alte Fahrkarte der U3.
+Leise, langsam^UND und vorsichtig schlichen wir weiter.
+Interpunktia liebt Melange, Mohnstrudel, Kürbiskernöl^UND und schlechte Witze.
+Der Wurm hat drei Augen, sechs Zähne^UND und null Manieren.
+Montag, Dienstag^UND und Mittwoch waren die Kanäle überflutet.
+Auf der Schmelz spielen Kinder Fußball, Basketball, Federball^UND und Verstecken.
+Die Taschenlampe flackerte, summte, knisterte^UND und ging aus.
+Ein kalter, nasser Wind^SP wehte durch den Schacht.
+Wir suchten in Pfützen, hinter Rohren^UND und unter rostigen Gittern.
+Kommasius vergisst seinen Hut, seine Brille, seinen Zauberstab^UND und manchmal sich selbst.
+Oma Strichhexe bringt Kekse, Kakao^UND und warme Socken mit.
+Ein langer, enger, stinkender Gang^SP lag vor uns.
+`);
+
+LEVEL("1.2", `
+Das Monster^SP war riesig, aber erstaunlich schüchtern.
+Die Ratte^SP ist klein, aber gemein.
+Das ist keine Wurstsemmel, sondern eine Leberkässemmel.
+Wir wollten zum Westbahnhof, doch der Tunnel war versperrt.
+Die Hexe^SP ist grantig, jedoch sehr hilfsbereit.
+Nicht nur die Ratten, sondern auch die Kröten^SP haben Hunger.
+Der Gang^SP ist zwar eng, aber trocken.
+Einerseits fürchtete sie die Dunkelheit, andererseits wollte sie unbedingt weiter.
+Das Schwert^SP ist alt, aber noch scharf.
+Max^SP ist nicht feig, sondern vorsichtig.
+Die Laterne^SP war schwach, doch sie reichte.
+Teils krochen wir, teils schwammen wir.
+Die Monster^SP stehlen nicht nur Beistriche, sondern auch Strichpunkte.
+Der Schlüssel passte, aber das Tor klemmte.
+Der Kanal^SP ist schmutzig, aber voller Geheimnisse.
+Das war kein Gespenst, sondern nur ein altes Leintuch.
+Wir sind müde, jedoch nicht mutlos.
+Langsam, aber sicher^SP kamen wir voran.
+Lisa rief laut, doch niemand antwortete.
+Zwar war der Weg weit, aber wir kamen pünktlich an.
+Die Fackel^SP brennt nicht hell, sondern flackert nur.
+Kommasius^SP ist vergesslich, aber genial.
+Die Kanalratte^SP wollte nicht kämpfen, sondern nur Käse.
+Das Wasser^SP war kalt, aber glasklar.
+`);
+
+LEVEL("1.3", `
+[ANR] Lisa, komm sofort hierher!
+[ANR] Hör mir zu, junge Heldin, der Kanal ist gefährlich!
+[ANR] Liebe Hexe, wir brauchen deine Hilfe.
+[ANR] Weißt du, Kommasius, wo der Ausgang ist?
+[ANR] Danke, Oma, die Kekse^SP sind köstlich!
+[ANR] Pass auf, Max!
+[ANR] Bleib stehen, du Schleimbeutel!
+[ANR] Ihr Monster, gebt die Beistriche zurück!
+[ANR] Schau, Oma, da vorne leuchtet etwas!
+[ANR] Kommasius, wo ist dein Zauberstab?
+[AUS] Hilfe, die Ratte^SP hat meine Semmel gestohlen!
+[AUS] Igitt, hier riecht es nach altem Fisch!
+[AUS] Juhu, wir haben den Schlüssel gefunden!
+[AUS] Autsch, das war mein Zeh!
+[AUS] Hoppla, fast wäre ich ausgerutscht!
+[AUS] Oje, die Fackel^SP ist aus!
+[AUS] Pfui, der Boden ist ganz klebrig!
+[BEK] Ja, ich bin bereit.
+[BEK] Nein, das ist kein Gespenst.
+[BEK] Doch, ich habe es genau gesehen.
+[BEK] Gewiss, die Hexe^SP hilft uns.
+[BEK] Nein, danke, ich esse keine Kanalratten.
+[ANR] Ja,#BEK Lisa, du hast recht.
+[BEK] Genau, so machen wir das.
+`);
+
+LEVEL("1.4", `
+Der Zauberer mit dem Bart bis zum Boden^SP schlief tief.
+Ratten^UND und Kröten mögen keine Taschenlampen.
+Die Kröte vom Wienfluss^SP saß auf einem Rohr.
+Am Ende des langen Tunnels^SP wartete die Hexe.
+Weder die Ratte^UND noch die Kröte hatte den Schlüssel.
+Sowohl Interpunktia^UND als auch Kommasius kennen den Weg.
+Wir trinken heute Almdudler^UND oder Apfelsaft.
+Der alte^ADJ Wiener Kanal^SP ist über hundert Jahre alt.
+Ein großes^ADJ Wiener Schnitzel lag im Rucksack.
+Mit einer Fackel in der Hand^SP stieg sie die Treppe hinab.
+Jeden Montag^SP putzt die Hexe ihren Besen.
+Die Ratte,#AUF die Kröte^UND und die Fledermaus flohen.
+Er ist klein,#GEG aber stark^UND und mutig.
+Lisa^UND und Max gingen voraus.
+Unter der Schmelz^SP liegt ein riesiges Labyrinth.
+Das Monster mit den drei Augen^SP glotzte uns an.
+Ja,#BEK der Weg^SP ist richtig.
+Die dunklen^ADJ Wiener Nächte sind lang.
+Heute Nacht^SP besiegen wir den Listenwurm.
+Hinter dem rostigen Gitter^SP glänzte etwas.
+Fledermäuse^UND sowie Ratten bewohnen diesen Schacht.
+Entweder die Fackel^UND oder die Laterne muss mit.
+Die Schuhe von Max^SP sind voller Schlamm.
+`);
+
+/* ---------------- WELT 2: Das Labyrinth unterm Gemeindebau ---------------- */
+
+LEVEL("2.1", `
+Der Drache^SP schnarchte laut, denn er hatte zu viel Kaiserschmarrn gegessen.
+Die Spinne wartete, die Fliegen zitterten.
+Es regnete in Strömen, wir blieben im Stiegenhaus.
+Im Gemeindebau^SP ist es still, alle schlafen.
+Ich kann nicht weitergehen, denn meine Füße tun weh.
+Die Tür^SP knarrte, ein kalter Wind wehte herein.
+Das Licht ging aus, jemand kicherte im Dunkeln.
+Wir müssen leise sein, denn die Spinne hört alles.
+Die Hexe lachte, der Zauberer schmollte.
+Der Lift^SP ist kaputt, wir nehmen die Stiege.
+Interpunktia kennt den Weg, sie wohnt gleich ums Eck.
+Ich habe Hunger, ich habe Durst, ich habe Angst.
+Max^SP kam zu spät, denn die U3 hatte Verspätung.
+Die Fenster sind dunkel, der Hof^SP ist leer.
+Kommasius^SP sucht seine Brille, sie steckt auf seiner Nase.
+Die Spinne webt, die Fäden glänzen silbern.
+Wir drehen um, denn der Gang endet hier.
+Oma Strichhexe^SP backt, die ganze Stiege duftet nach Vanillekipferln.
+Es war Mitternacht, die Uhr im Hof^SP schlug zwölf.
+Lisa klopfte an, niemand öffnete.
+Wir rannten los, denn die Spinne kam näher.
+Die Waschküche^SP ist unheimlich, dort spukt es angeblich.
+Der Mistkübel war voll, jemand hatte ihn vergessen.
+Niemand wagte sich hinaus, denn im Hof^SP lauerte die Spinne.
+`);
+
+LEVEL("2.2", `
+Obwohl es regnete, zog die Heldin los.
+Wir warten hier, bis die Spinne einschläft.
+Als der Lift stecken blieb, schrie Max laut auf.
+Ich glaube, dass die Spinne Hunger hat.
+Weil der Schlüssel steckte, war das Tor offen.
+Die Hexe^SP kommt, sobald sie ihren Besen gefunden hat.
+Nachdem wir gegessen hatten, gingen wir weiter.
+Bevor du die Tür öffnest, musst du anklopfen.
+Während die Spinne schlief, schlichen wir vorbei.
+Wir flüstern, damit uns niemand hört.
+Falls du dich verirrst, ruf laut nach Interpunktia!
+Die Spinne fauchte, als sie uns bemerkte, und verschwand im Schacht.
+Je tiefer wir kamen, desto dunkler wurde es.
+Der Gang^SP war so eng, dass wir kriechen mussten.
+Es ist wichtig, dass wir zusammenbleiben.
+Seit die Monster da sind, ist es im Hof^SP still.
+Max ging weiter, ohne^KONJ dass er sich umdrehte.
+Wenn die Uhr zwölf schlägt, erwacht die Spinne.
+Sie war so müde, dass sie im Stehen einschlief.
+Die Hexe^SP hat, als sie jung war, im Gemeindebau gewohnt.
+Wir haben, weil es spät war, ein Taxi genommen.
+Es regnete stark, sodass der Hof^SP überflutet war.
+Die Hexe^SP sagt, dass Spinnen Melange hassen.
+Er tat es, obwohl es verboten war.
+`);
+
+LEVEL("2.3", `
+Die Bim, die nach Hütteldorf fährt, wird von einem Kobold gelenkt.
+Das ist der Hof, in^REL dem die Spinne wohnt.
+Die Hexe, deren Besen kaputt ist, geht zu Fuß.
+Der Schlüssel, den wir gefunden haben, passt nicht.
+Ich kenne einen Hausmeister, der alle Geheimgänge kennt.
+Die Kekse, die Oma gebacken hat, sind schon weg.
+Das Fenster, aus^REL dem das Licht kommt, gehört Kommasius.
+Alles, was glänzt, sammelt die Spinne.
+Wer zu spät kommt, muss den Mistkübel hinuntertragen.
+Die Stiege, auf^REL der wir stehen, knarrt bei jedem Schritt.
+Das Labyrinth, das unter dem Gemeindebau liegt, ist riesig.
+Die Nachbarin, mit^REL der Oma Karten spielt, kann zaubern.
+Der Lift, der seit Jahren kaputt ist, fährt plötzlich los.
+Wir suchen das Monster, das die Beistriche gestohlen hat.
+Max, dem die Spinne Angst macht, bleibt dicht bei Lisa.
+Das ist das Beste, was mir heute passiert ist.
+Die Waschküche, in^REL der es spukt, ist im Keller.
+Die Spinne hat acht Augen, mit^REL denen sie alles sieht.
+Der Hof, wo die Kinder spielen, ist heute leer.
+Interpunktia braut einen Trank, der unsichtbar macht.
+Die Tür, hinter^REL der die Spinne lauert, ist verschlossen.
+Jeder, der hier vorbeikommt, muss ein Rätsel lösen.
+Der Hausmeister, dessen Katze verschwunden ist, sucht im Keller.
+Das Netz, das die Spinne gewebt hat, glänzt wie Silber.
+`);
+
+LEVEL("2.4", `
+Niemand^SP wusste, ob die Spinne Mehlspeisen mag.
+Ich frage mich, wo der Ausgang ist.
+Weißt du, wie spät es ist?
+Die Hexe^SP fragt, wer ihren Besen versteckt hat.
+Wir überlegten, wohin der Gang führt.
+Kommasius^SP vergaß, warum er in den Keller gegangen war.
+Ob wir den Weg finden, ist unklar.
+Sag mir, wann die Spinne schläft!
+Wer den Schlüssel hat, wissen wir nicht.
+Max^SP wollte wissen, wie viele Augen die Spinne hat.
+Ich habe vergessen, welche Tür die richtige ist.
+Weißt du noch, wann wir losgegangen sind?
+Ich glaube,#NS dass die Spinne schläft,#NS weil es so still ist.
+Wir wissen nicht, ob die Tür offen ist oder^NSU ob sie klemmt.
+Sie hofft,#NS dass er kommt und^NSU dass er Kipferl mitbringt.
+Als wir merkten,#NS dass die Tür verschlossen war,#NS kehrten wir um.
+Die Hexe sagt,#NS dass jeder,#REL der hier wohnt,#REL ein Geheimnis hat.
+Wenn du wissen willst, wo die Spinne wohnt,#NS musst du in den Keller.
+Ich weiß nicht, wer das war,#GEG aber ich finde es heraus.
+Kommasius fragte, ob jemand seine Brille gesehen habe,#REL die er seit Stunden suche.
+Wir warten,#NS bis es dunkel ist und^NSU bis die Spinne schläft.
+Niemand ahnte,#NS dass die Spinne zuhörte,#NS während wir flüsterten.
+Lisa^SP überlegte, welcher Weg der kürzeste ist.
+Frag die Hexe, ob sie uns hilft!
+`);
+
+LEVEL("2.5", `
+Wir hoffen,#NS dass die Spinne schläft und^NSU dass sie nichts hört.
+Max ging,#NS ohne^KONJ dass ihn jemand sah.
+Er tat so,#NS als^KONJ ob er schliefe.
+Der Hausmeister^SP weiß,#NS dass hier etwas nicht stimmt.
+Wir öffneten die Tür^UND und gingen hinein.
+Die Spinne drehte sich um^UND und verschwand im Schacht.
+Nach dem Abendessen^SP gingen wir in den Keller.
+Trotz des Regens^SP liefen wir zum Westbahnhof.
+Die Kinder spielten im Hof^UND und lachten laut.
+Nachdem wir lange gesucht hatten,#NS fanden wir den Schlüssel^UND und öffneten das Tor.
+Ich glaube,#NS dass er lügt und^NSU dass er den Schlüssel hat.
+Der Lift fuhr hinauf^UND und blieb im fünften Stock stehen.
+Ohne^KONJ dass es jemand merkte,#NS verschwand die Spinne.
+Wir gingen zurück,#NS weil es spät war und^NSU weil wir Hunger hatten.
+Die Spinne mit den acht haarigen Beinen^SP kroch über die Wand.
+Am Abend des dritten Tages^SP erreichten wir den Hof.
+Ich weiß das^SP schon lange.
+Wenn es dunkel wird und^NSU wenn die Uhr schlägt,#NS erwacht die Spinne.
+Im dunklen Keller des Gemeindebaus^SP hörten wir ein Kratzen.
+Oma kochte Tee^UND und erzählte Geschichten.
+Er rannte so schnell,#NS als^KONJ ob ihn jemand verfolgte.
+Die Tür vom Dachboden^SP war verschlossen.
+Der Hausmeister schimpfte^UND und kehrte weiter.
+`);
+
+/* ---------------- WELT 3: Die Kristallhöhlen des Nibelungenviertels ---------------- */
+
+LEVEL("3.1", `
+Die Hexe kam, um^GRP uns die Regeln zu erklären.
+Max bat Lisa, die Fackel festzuhalten.
+Wir beschlossen, den Golem mit einem Kipferl zu bestechen.
+Sie ging weiter, ohne^GRP sich umzudrehen.
+Statt^GRP den Schlüssel zu suchen, aß Max eine Semmel.
+Kommasius^SP hat vergessen, seinen Zauberstab mitzunehmen.
+Ich habe keine Lust, im Dunkeln zu warten.
+Es ist gefährlich, die Kristalle zu berühren.
+Interpunktia^SP empfiehlt uns, die Augen offen zu halten.
+Lisa^SP hatte die Idee, eine Karte zu zeichnen.
+Wir freuen uns darauf, den Golem endlich zu besiegen.
+Anstatt zu helfen, lachte die Fledermaus nur.
+Max dachte nicht daran, aufzugeben.
+Sie liebt es, in Höhlen herumzukriechen.
+Uns blieb nichts anderes übrig, als zu rennen.
+Um^GRP den Ausgang zu finden, braucht man eine Laterne.
+Oma^SP hat versprochen, morgen Buchteln zu backen.
+Kommasius riet uns, nie ohne Proviant loszugehen.
+Wir haben vor, noch heute die Höhle zu durchqueren.
+Es macht Spaß, mit dir auf Abenteuer zu gehen.
+Sie hat, um^GRP Zeit zu sparen, den kürzeren Weg genommen.
+Lisa hatte keine Zeit, sich auszuruhen.
+Außer zu warten, konnten wir nichts tun.
+Der Golem^SP hat die Angewohnheit, laut zu schnarchen.
+`);
+
+LEVEL("3.2", `
+Er stürmte in die Höhle, laut^GRP um Hilfe schreiend.
+Die Hexe, vom Regen völlig durchnässt, betrat die Höhle.
+Max kam zurück, über das ganze Gesicht^GRP strahlend.
+So, mit Kristallen beladen, machten wir uns auf den Heimweg.
+Der Golem, aus purem Kristall^GRP geformt, glitzerte im Licht.
+Lisa stand vor dem Tor, die Fackel fest in der Hand haltend.
+Kommasius, von der langen Suche^GRP erschöpft, schlief sofort ein.
+Die Fledermäuse flogen davon, laut kreischend.
+Sie, den Kopf schüttelnd, glaubte ihm kein Wort.
+Wir krochen durch den Spalt, vor Kälte^GRP zitternd.
+Die Kristalle, in allen Farben^GRP leuchtend, wiesen uns den Weg.
+Oma Strichhexe kam angelaufen, mit einem Korb voller Kekse bepackt.
+Der Golem stampfte heran, vor Wut^GRP schnaubend.
+Max, von einer Fledermaus^GRP erschreckt, ließ die Laterne fallen.
+Genau so, auf Zehenspitzen schleichend, kamen wir vorbei.
+Die Höhle lag vor uns, in tiefes Blau getaucht.
+Die Heldin, mit einem Kipferl bewaffnet, trat dem Golem entgegen.
+Er sah uns an, ein wenig verlegen lächelnd.
+Interpunktia, auf ihrem Besen sitzend, schwebte über uns.
+Wir erreichten das Ende der Höhle, völlig erschöpft.
+Die Kinder, vom Abenteuer begeistert, erzählten allen davon.
+Der Golem brach zusammen, von tausend Beistrichen getroffen.
+Die Fledermaus, kopfüber an der Decke hängend, beobachtete uns.
+Lisa betrat die Höhle, eine Landkarte in der Hand haltend.
+`);
+
+LEVEL("3.3", `
+Interpunktia, die älteste Hexe Wiens, trinkt ihre Melange immer kalt.
+Kommasius, ein Zauberer^GRP aus Fünfhaus, hat seine Brille verloren.
+Wir trafen Max, den Bruder^GRP von Lisa, am Eingang der Höhle.
+Der Golem, ein Riese^GRP aus Kristall, versperrte den Weg.
+Am Meiselmarkt, dem Lieblingsmarkt der Hexe, gibt es Zauberkräuter.
+Das ist Oma Strichhexe, die netteste Hexe der Welt.
+Wir wohnen in Rudolfsheim-Fünfhaus, dem 15. Bezirk.
+Die Stadthalle, ein großer Veranstaltungsort, liegt im 15. Bezirk.
+Der Westbahnhof, ein wichtiger Bahnhof Wiens, liegt ebenfalls im 15. Bezirk.
+Max, der Jüngste der Gruppe, hat am meisten Mut.
+Ich gebe dir mein Schwert, ein Erbstück meiner Oma.
+Der Golem bewacht den Kristall, einen leuchtend blauen Stein.
+Kennst du Lisa, die Schnellste aus unserer Klasse?
+Die Fledermaus, ein lästiges Vieh, flatterte uns ins Gesicht.
+Unsere Mentorin, die Hexe vom Meiselmarkt, kennt jeden Stein.
+Wir besuchten den Auer-Welsbach-Park, einen Park im 15. Bezirk.
+Mit Kommasius, unserem vergesslichen Zauberer, ist jeder Tag ein Abenteuer.
+Der Kristall, das Herz^GRP der Höhle, pulsierte rot.
+Lisa, unsere Anführerin, kennt den Weg.
+Wir aßen Buchteln, die Spezialität von Oma.
+Der Golem, der Wächter^GRP der Höhle, schlief tief und fest.
+Das Nibelungenviertel, ein Grätzl im 15. Bezirk, hat viele Geheimnisse.
+Ich sprach mit Kommasius, dem Erfinder des Zauberbeistrichs.
+Die Laterne, ein Geschenk^GRP der Hexe, leuchtete hell.
+`);
+
+LEVEL("3.4", `
+[NACH] Sie fürchtet nur eines, nämlich^GRP Tauben.
+[NACH] Wir brauchen Proviant, und zwar^GRP sofort.
+[NACH] Kommasius isst gern Süßes, zum Beispiel^GRP Punschkrapfen.
+[NACH] Der Golem hat eine Schwäche, das heißt^GRP einen wunden Punkt.
+[NACH] Wir treffen uns morgen, und zwar^GRP um acht Uhr beim Märzpark.
+[NACH] Die Hexe liebt Kräuter, insbesondere^GRP Rosmarin.
+[NACH] Nimm etwas Warmes mit, zum Beispiel^GRP eine Decke.
+[NACH] Wir kommen bald, das heißt in zehn Minuten.
+[NACH] Die Kristalle leuchten in vielen Farben, besonders in Blau.
+[NACH] Der Weg ist weit, und zwar sehr weit.
+[NACH] Oma kennt viele Rezepte, zum Beispiel für Buchteln.
+[NACH] Max hat nur eine Angst, nämlich^GRP vor Fledermäusen.
+[HER] Der Golem, der ist gar nicht so gefährlich.
+[HER] Den Kristall, den nehmen wir mit.
+[HER] Diese Höhle, die kenne ich schon.
+[HER] Sie ist ziemlich mutig, die Lisa.
+[HER] Er schläft schon, der alte Zauberer.
+[HER] Im Nibelungenviertel, da gibt es geheime Höhlen.
+[HER] Morgen, da besiegen wir den Golem.
+[HER] Deine Fackel, die brauchen wir noch.
+[HER] Die Fledermäuse, die mag niemand.
+[HER] Er ist wirklich riesig, dieser Golem.
+[HER] Unter dem Grätzl, dort liegen die Kristallhöhlen.
+[HER] Die Hexe vom Meiselmarkt, die weiß alles.
+`);
+
+LEVEL("3.5", `
+Du hast^INF noch drei Kristalle zu sammeln.
+Der Golem scheint^INF schlecht gelaunt zu sein.
+Du brauchst^INF keine Angst zu haben.
+Der Golem ist^INF nicht zu unterschätzen.
+Lachend^PART lief Lisa davon.
+Die laut kreischende^PART Fledermaus flog weg.
+Sie lief lachend^PART davon.
+Unser Zauberer^APP Kommasius sucht seine Brille.
+Die Hexe^APP Interpunktia wohnt beim Meiselmarkt.
+Meine Freundin^APP Lisa hat keine Angst.
+Die Kristalle in der Höhle^SP leuchten.
+Der von Fledermäusen bewohnte^PART Gang war finster.
+Wir haben^INF heute noch viel zu tun.
+Der Schlüssel ist^INF leicht zu finden.
+Max schien^INF den Weg zu kennen.
+Ihr braucht^INF nicht zu warten.
+Mit leuchtenden Augen^SP betrachtete Max den Kristall.
+Strahlend^PART kam Max zurück.
+Die Hexe hat^INF noch einen Trank zu brauen.
+Die im Dunkeln glitzernden^PART Kristalle waren wunderschön.
+Lisa,#APP unsere Anführerin,#APP ist^INF kaum zu bremsen.
+Der riesige Golem^SP fiel um.
+Unsere Oma^APP Strichhexe backt die besten Kekse.
+Die Höhle schien^INF endlos zu sein.
+`);
+
+/* ---------------- WELT 4: Der Aufstieg auf den Steffl ---------------- */
+
+LEVEL("4.1", `
+„Ich besiege dich“, rief Lisa, „noch vor der großen Pause!“
+„Ich habe Hunger“, fauchte die Harpyie.
+„Hast du den Schlüssel?“, fragte Max.
+„Lauf!“, schrie Interpunktia.
+„Wir sind fast oben“, keuchte Kommasius.
+Lisa^SP rief: „Seht ihr die Turmspitze?“
+„Ich glaube“, sagte Oma, „wir brauchen eine Pause.“
+„Wie viele Stufen hat der Steffl?“, wollte Max wissen.
+Die Harpyie donnerte: „Ihr kommt hier nicht vorbei!“
+„Gib uns die Beistriche zurück!“, forderte Lisa.
+„Das“, flüsterte Kommasius, „ist die Harpyie.“
+„Keine Angst“, sagte die Hexe, „ich bin bei euch.“
+„Wohin führt diese Treppe?“, fragte Lisa leise.
+Max^SP seufzte: „Noch so viele Stufen.“
+„Ich kann nicht mehr“, jammerte Max.
+„Schneller!“, rief Oma Strichhexe.
+„Wer bist du?“, fragte Lisa die Harpyie.
+„Ich bin die Wächterin des Turms“, antwortete die Harpyie.
+„Lisa,#ANR pass auf!“, schrie Max.
+„Ja,#BEK ich komme“, antwortete Kommasius.
+„Wenn wir oben sind“, sagte Lisa, „holen wir uns die Beistriche zurück.“
+„Hier oben weht ein eisiger Wind“, sagte Oma^UND und zog ihren Schal fester.
+„Niemand“, rief die Harpyie, „kommt an mir vorbei!“
+„Was für eine Aussicht!“, staunte Max.
+`);
+
+LEVEL("4.2", `
+Wien, 29.^DAT November^DAT 2026
+Wien, am 1.^DAT Dezember^DAT 2026
+Linz, 15.^DAT Jänner^DAT 2027
+Salzburg, am 2.^DAT Februar^DAT 2027
+Freitag, 4.^DAT Dezember^DAT 2026
+Mittwoch, 16.^DAT Dezember^DAT 2026
+Fünfhaus, Mittwoch, 9.^DAT Dezember^DAT 2026
+Wien, im Dezember^DAT 2026
+Der Endkampf^SP beginnt am Montag, dem 30.^DAT November.
+Unser Ausflug^SP ist am Dienstag, dem 8.^DAT Dezember.
+Das Turnier^SP ist am Sonntag, dem 13.^DAT Dezember.
+Der Geburtstag von Kommasius^SP ist am Donnerstag, dem 10.^DAT Dezember.
+Die Hexe^SP wohnt in Wien, Meiselstraße 13.
+Kommasius^SP wohnt in Wien, Reindorfgasse 7, im dritten Stock.
+Max^SP wohnt in Wien, Märzstraße 42.
+Der Brief kam aus Graz, Herrengasse 16.
+Die Harpyie^SP haust in Wien, Stephansplatz 3.
+Der Brief ging an Familie Huber, Wien, Hütteldorfer Straße 81.
+Sie zog am 3.^DAT März^DAT 2025 nach Fünfhaus.
+Am 24.^DAT Dezember^DAT 2026^SP feiern wir.
+Ich bin am 12.^DAT Mai^DAT 2010 geboren.
+Die Schule^SP schließt am Mittwoch, dem 23.^DAT Dezember.
+Oma Strichhexe^SP wohnt in Wien, Schwendergasse 5.
+`);
+
+LEVEL("4.3", `
+Das Monster ist größer, als ich dachte.
+Die Harpyie ist größer^VGL als der Stephansdom.
+Er tat so, als ob er schliefe.
+Es kam, wie es kommen musste.
+Lisa ist genauso mutig^VGL wie ihr Bruder.
+Der Turm ist höher, als wir gedacht hatten.
+Kommasius ist älter^VGL als die Hexe.
+Sie rannte, als wäre ein Drache hinter ihr her.
+Wir kamen schneller voran, als die Harpyie erwartet hatte.
+Mach es so^VGL wie ich!
+Die Stufen sind steiler, als sie aussehen.
+Die Harpyie fliegt schneller^VGL als ein Düsenjet.
+Alles war so, wie Oma es beschrieben hatte.
+Max redet mehr, als gut für ihn ist.
+Der Wind war kälter^VGL als im Kanal.
+Er schaute, als hätte er ein Gespenst gesehen.
+Es ist später^VGL als gedacht.
+So schnell^VGL wie möglich stiegen wir hinauf.
+Die Aussicht ist schöner, als ich sie mir vorgestellt habe.
+Die Harpyie ist nicht so gefährlich, wie sie aussieht.
+Lisa kletterte flinker^VGL als eine Katze.
+Der Weg nach oben dauerte länger, als uns lieb war.
+Die Hexe flog höher^VGL als die Harpyie.
+Es war genauso kalt, wie Interpunktia vorhergesagt hatte.
+`);
+
+LEVEL("4.4", `
+„Komm her“,#DIR rief Max^UND und winkte.
+Die Harpyie war größer^VGL als ein Bus.
+Unsere Freundin^APP Lisa kletterte voraus.
+Der Turm scheint^INF kein Ende zu nehmen.
+Am 6.^DAT Dezember^DAT 2026^SP besuchte uns der Nikolo.
+Weder Max^UND noch Lisa hatten Angst.
+Wir hoffen,#NS dass wir gewinnen und^NSU dass die Harpyie verliert.
+Sie stieg hinauf,#NS ohne^KONJ dass sie Pause machte.
+Die vom Wind zerzauste^PART Harpyie fauchte.
+Mit letzter Kraft^SP erreichten wir die Plattform.
+Der alte^ADJ Wiener Dom^SP ist wunderschön.
+Lisa öffnete die Luke^UND und kletterte hinaus.
+Du brauchst^INF nicht zu rufen.
+Kommasius ist so alt^VGL wie der Turm.
+Das Monster mit den Flügeln^SP fauchte.
+Sowohl Oma^UND als auch Interpunktia kämpften mit.
+Lachend^PART stürmte Lisa voran.
+Die Hexe^APP Interpunktia flog voraus.
+Ja,#BEK die Harpyie^SP ist besiegt.
+Der Turm ist^INF schwer zu erklimmen.
+Wir freuten uns^UND und tanzten auf dem Dach.
+Max ist schneller^VGL als gedacht.
+Die Glocke im Turm^SP läutete laut.
+`);
+
+/* ---------------- ENDKAMPF: auf der Turmspitze ---------------- */
+/* Komplexe Sätze auf Matura-Niveau. Hier hat jeder Beistrich einen eigenen Code. */
+
+LEVEL("E", `
+Interpunktia,#APP die Hexe vom Meiselmarkt,#APP wusste genau,#NS dass der Endkampf schwer werden würde.
+Als wir oben ankamen,#NS warteten schon drei Monster auf uns,#REL die alle Beistriche Wiens gestohlen hatten.
+„Gebt uns die Beistriche zurück“,#DIR rief Lisa,#DIR „oder ihr werdet es bereuen!“
+Graf Beistrichula^SP lachte,#NS weil er glaubte,#NS dass niemand ihn besiegen könne.
+Um die Monster zu besiegen,#INF brauchten wir Mut,#AUF Wissen und^UND ein bisschen Glück.
+Der Kommandant,#APP ein Kraken aus schwarzer Tinte,#APP schwang seine Arme,#PART laut brüllend.
+Obwohl Max Angst hatte,#NS blieb er stehen,#GEG aber seine Knie zitterten.
+Kommasius vergaß zwar seinen Zauberspruch,#GEG doch Oma Strichhexe,#REL die immer an alles denkt,#REL half ihm aus.
+Interpunktus,#APP der Verschlinger aller Satzzeichen,#APP brüllte so laut,#NS dass der ganze Turm bebte.
+Lisa,#ANR pass auf,#HS hinter dir ist der Kraken!
+Die Hexe,#PART auf ihrem Besen sitzend,#PART warf einen Zauber,#REL der die Monster blendete.
+Wer die Regeln kennt,#REL hat^INF nichts zu befürchten.
+Je mehr Beistriche wir zurückholten,#NS desto schwächer wurden die Monster.
+Wir wussten nicht,#IFS ob wir gewinnen würden,#GEG aber wir gaben nicht auf.
+Den letzten Beistrich,#HER den holte Lisa persönlich zurück.
+Der Graf hatte vor,#INF mit allen Beistrichen in seine Gruft zu fliehen,#GEG doch wir waren schneller.
+Nachdem der letzte Gegner gefallen war,#NS jubelten alle,#NACH die Hexe,#AUF der Zauberer und^UND die Oma.
+„Ich gebe auf“,#DIR jammerte der Kommandant,#DIR „nehmt eure Beistriche!“
+Ohne^KONJ dass die Monster es merkten,#NS schlich Max hinter sie^UND und schnappte sich den Sack mit den Beistrichen.
+Interpunktus^SP brüllte,#HS seine Augen glühten,#HS der Boden bebte.
+Wir haben noch eine Aufgabe,#NACH nämlich die Beistriche an ihren Platz zurückzubringen.
+Die Bewohnerinnen und^UND Bewohner des 15. Bezirks,#REL die uns zugeschaut hatten,#REL applaudierten laut.
+Weil Lisa wusste,#IFS wo der Graf seine Schätze versteckt hatte,#NS konnten wir alles zurückholen.
+Der Graf war stärker,#VGL als wir gedacht hatten,#GEG aber nicht klüger.
+Hilfe,#AUS der Kraken hat mich erwischt!
+Ja,#BEK wir haben es geschafft,#HS die Beistriche sind wieder da!
+`);
+
+</script>
+<style>
+:root{--bg:#140e22;--ink:#f4efff;--mut:#b7abd6;--panel:#241a3c;--panel2:#2f2350;--line:#0b0714;--gold:#ffcf3f;--red:#ff4d6a;--green:#5fe07a;--orange:#ffa53a;--blue:#5ab4ff;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono","Courier New",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#2a1d4a 0%,#140e22 60%) fixed}
+.screen{max-width:1000px;margin:0 auto;padding:14px 14px 40px;min-height:100vh}
+svg.px,svg.ptext{display:inline-block;image-rendering:pixelated;max-width:100%;height:auto;vertical-align:middle}
+svg.icon{vertical-align:-3px}
+h2,h3{margin:.3em 0 .4em}
+h2{font-size:1.45rem}
+.small,small{font-size:.85rem;color:var(--mut)}
+b{font-weight:700}
+/* Buttons */
+.btn{font:700 1rem var(--mono);letter-spacing:.02em;color:#1b1225;background:var(--gold);border:0;padding:.65em 1.1em;cursor:pointer;position:relative;box-shadow:0 0 0 3px var(--line),inset -4px -4px 0 rgba(0,0,0,.28),inset 4px 4px 0 rgba(255,255,255,.35);margin:6px;transition:transform .06s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px)}
+.btn:focus-visible,.gap:focus-visible,.cm:focus-visible,.node:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.big{font-size:1.12rem;padding:.8em 1.4em}
+.btn.small{font-size:.85rem;padding:.45em .75em}
+.btn.ghost{background:#5a4a86;color:#fff}
+.btn.danger{background:var(--red);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.linkbtn{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
+.row{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin:10px 0}
+.center{text-align:center}
+.panel{background:var(--panel);box-shadow:0 0 0 4px var(--line),inset 0 0 0 3px #3d2f66;padding:18px 20px;margin:14px auto}
+.panel.narrow{max-width:620px}
+.card{background:#fff8e8;color:#2a1d10;padding:14px 16px;margin:12px 0;box-shadow:0 0 0 3px var(--line),inset -4px -4px 0 #e6d6b0}
+.card h3{margin-top:0;color:#6a2a10;font-family:var(--mono)}
+.card .merke{background:#e4f6ff;border-left:5px solid #3a8ad0;padding:7px 10px;margin:8px 0}
+.card .achtung{background:#ffe8e0;border-left:5px solid #d04a2a;padding:7px 10px;margin:8px 0}
+.card .bsp{font-size:1.05rem;margin:8px 0;padding:6px 10px;background:#fff;border:2px dashed #d8c8a0}
+.card .bsp div{margin:3px 0}
+.card.falle{background:#fff0f4}
+.card ul{margin:6px 0 0;padding-left:1.2em}.card li{margin:4px 0}
+.c-ok{color:#1fa84a;font-size:1.25em}
+.c-miss{color:#ff8a1a;font-size:1.35em;text-decoration:underline wavy}
+.c-bad{color:#ff3b5c;font-size:1.35em;text-decoration:line-through}
+.c-gone{color:#8a8aa0;font-size:1.2em;text-decoration:line-through;opacity:.7}
+.c-hl{color:#ff8a1a;font-size:1.4em}
+.card .c-ok{font-size:1.15em}
+.inp{width:100%;font:1.05rem var(--font);padding:.6em .7em;border:0;box-shadow:0 0 0 3px var(--line);margin:6px 0 10px;background:#fff;color:#1b1225}
+.inp.mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.lbl{display:block;margin:8px 0 2px;font-weight:700}
+.switch{display:flex;gap:10px;align-items:center;margin:10px 0;cursor:pointer;font-weight:600}
+.switch input{width:22px;height:22px;accent-color:var(--gold)}
+hr{border:0;border-top:3px dashed #4a3a70;margin:16px 0}
+.notice{background:#3a2a10;color:var(--gold);padding:6px 12px;margin:8px 0;box-shadow:0 0 0 3px var(--line);text-align:center;font-size:.9rem}
+/* Titel */
+.title .title-wrap{text-align:center;padding-top:5vh}
+.logo{position:relative;display:inline-block;margin:8px auto 0;max-width:100%}
+.drips{position:absolute;left:0;right:0;bottom:-26px;height:30px;pointer-events:none}
+.drips i{position:absolute;top:0;width:10px;height:14px;background:#ffcf3f;border-radius:0 0 6px 6px;animation:drip 2.6s infinite ease-in}
+.drips i:nth-child(1){left:9%;animation-delay:.2s}.drips i:nth-child(2){left:27%;animation-delay:1.1s}.drips i:nth-child(3){left:48%;animation-delay:.6s}.drips i:nth-child(4){left:69%;animation-delay:1.7s}.drips i:nth-child(5){left:88%;animation-delay:.9s}
+@keyframes drip{0%{height:4px;opacity:1}60%{height:22px;opacity:1}100%{height:26px;opacity:0;transform:translateY(10px)}}
+.subtitle{margin:36px 0 10px}
+.tag{color:var(--mut);max-width:560px;margin:10px auto 22px}
+.menu{display:flex;flex-direction:column;align-items:center;gap:4px}
+.title-monsters{display:flex;justify-content:center;gap:30px;margin-bottom:10px}
+.title-foot{margin-top:28px;color:var(--mut)}
+.bob{animation:bob 2.2s ease-in-out infinite}.bob.d1{animation-delay:.4s}.bob.d2{animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+/* Avatare */
+.avatars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px}
+.av{background:var(--panel2);border:0;color:var(--ink);padding:10px 4px;cursor:pointer;box-shadow:0 0 0 3px var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;font:600 .85rem var(--font)}
+.av.sel{background:#5a4a20;box-shadow:0 0 0 3px var(--gold)}
+/* Story */
+.story{max-width:700px;margin:6vh auto;text-align:center}
+.story-stage{min-height:170px;display:flex;align-items:flex-end;justify-content:center;margin:10px 0}
+.bubble{background:#fff;color:#1b1225;padding:10px 14px;box-shadow:0 0 0 3px var(--line);position:relative;text-align:left}
+.bubble.big{font-size:1.15rem;padding:16px 20px}
+.bubble.small{font-size:.9rem;padding:6px 10px}
+.bubble.taunt{background:#2a0a14;color:#ffd0d8;font-style:italic;text-align:center}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:8px}.dots i{width:10px;height:10px;background:#4a3a70}.dots i.on{background:var(--gold)}
+/* Karte */
+.maphead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--panel);padding:10px 12px;box-shadow:0 0 0 4px var(--line);position:sticky;top:0;z-index:5}
+.me{display:flex;gap:10px;align-items:center}.me-n{font-weight:700}.me-r{color:var(--gold);font:700 .85rem var(--mono)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font:700 .95rem var(--mono)}
+.mapbtns{display:flex;flex-wrap:wrap}
+.mapgrid{display:flex;flex-direction:column;gap:18px;margin-top:16px}
+.world{padding:14px 16px;box-shadow:0 0 0 4px var(--line);position:relative;overflow:hidden}
+.world.dim{filter:grayscale(.75) brightness(.7)}
+.world-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.world-h h2{margin:0;font-size:1.25rem;text-shadow:2px 2px 0 #000}
+.wnum{font:700 .8rem var(--mono);background:#000a;padding:2px 8px;color:var(--gold)}
+.world-i{margin:6px 0 10px;font-size:.92rem;max-width:720px;text-shadow:1px 1px 0 #000}
+.nodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.path{width:18px;height:6px;background:repeating-linear-gradient(90deg,#fff8 0 6px,transparent 6px 12px)}
+.node{width:110px;min-height:104px;background:#fff8e8;color:#2a1d10;border:0;cursor:pointer;box-shadow:0 0 0 3px var(--line),inset -4px -4px 0 #d8c8a0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 .78rem var(--font);transition:transform .1s}
+.node:hover:not(.locked){transform:translateY(-3px)}
+.node .num{font:900 1.3rem var(--mono);color:#6a2a10}
+.node-t{line-height:1.15;text-align:center;min-height:2.3em;overflow-wrap:anywhere;hyphens:auto;padding:0 2px}
+.node.boss{background:#3a0f1a;color:#ffd0d8;box-shadow:0 0 0 3px var(--line),inset -4px -4px 0 #1a0510}
+.node.end{background:#4a3a10;color:#ffe9a0;width:130px}
+.node.locked{background:#3a3450;color:#8a80a8;cursor:not-allowed;box-shadow:0 0 0 3px var(--line)}
+.node.done{box-shadow:0 0 0 3px var(--line),inset 0 0 0 3px #5fe07a,inset -4px -4px 0 #d8c8a0}
+/* Welt-Hintergründe */
+.w1,.wb1{background:linear-gradient(180deg,#1e3a2e 0%,#12261c 70%,#0d3a40 100%)}
+.w1::before,.wb1 .arena::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 22px,#0004 22px 24px),repeating-linear-gradient(90deg,transparent 0 46px,#0003 46px 48px);pointer-events:none}
+.w2,.wb2{background:linear-gradient(180deg,#5a2a1a 0%,#3a1a14 100%)}
+.w2::before,.wb2 .arena::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 14px,#0003 14px 16px),repeating-linear-gradient(90deg,transparent 0 30px,#0002 30px 32px);pointer-events:none}
+.w3,.wb3{background:linear-gradient(180deg,#1a1a4a 0%,#2a1050 60%,#0a2a4a 100%)}
+.w3::before,.wb3 .arena::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 46%,#5ad0ff22 47%,transparent 49%),linear-gradient(45deg,transparent 60%,#c08aff22 61%,transparent 63%);background-size:80px 80px,120px 120px;pointer-events:none}
+.w4,.wb4{background:linear-gradient(180deg,#0e1a3a 0%,#2a3a6a 100%)}
+.w4::before,.wb4 .arena::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#3a6a5a55 25%,transparent 25%) -10px 0,linear-gradient(225deg,#c8a03a55 25%,transparent 25%) -10px 0;background-size:20px 20px;opacity:.5;pointer-events:none}
+.wE,.wbE{background:linear-gradient(180deg,#0a0618 0%,#3a0a2a 55%,#6a1a2a 100%)}
+.wE::before,.wbE .arena::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 35%,#fff 1px,transparent 2px),radial-gradient(circle at 45% 10%,#fff 1px,transparent 2px);background-size:120px 90px;opacity:.5;pointer-events:none}
+.world>*{position:relative}
+/* Intro */
+.intro{position:relative;overflow:hidden}
+.intro>*{position:relative;z-index:1}
+.screen.intro-bg::before,.screen.intro-bg::after{display:none}
+.crumb{font:700 .8rem var(--mono);color:var(--gold)}
+.mentor-row{display:flex;gap:12px;align-items:flex-end;margin:10px 0}
+.mentor-row .bubble{flex:1}
+.enemy-preview{display:flex;gap:14px;align-items:center;background:#0006;padding:10px 12px;margin:10px 0}
+.boss-stage{display:flex;justify-content:center;margin:12px 0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin:14px 0}
+.trio>div{background:#0007;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.trio small{color:#ffc0c8;font-style:italic}
+.timerbox{background:#0007;padding:10px 12px;margin:10px 0;box-shadow:0 0 0 2px #fff3}
+/* Kampf */
+.battle-screen{padding-top:8px}
+.battle{box-shadow:0 0 0 4px var(--line);position:relative}
+.hud{display:flex;align-items:center;gap:8px;padding:6px 8px;background:#000a;flex-wrap:wrap}
+.hud-t{flex:1;font:700 .9rem var(--mono);color:var(--gold);min-width:140px}
+.hud-h{display:flex;gap:3px}
+.hud-p{font:700 .95rem var(--mono);min-width:70px;text-align:right}
+.tbar{height:16px;background:#000;position:relative}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#5fe07a,#c8f05a);transition:width 1s linear}
+.tbar i.low{background:linear-gradient(90deg,#ff4d6a,#ffa53a)}
+.tbar span{position:absolute;right:6px;top:-1px;font:700 .75rem var(--mono)}
+.arena{position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:14px 18px 8px;min-height:190px;overflow:hidden}
+.arena>*{position:relative;z-index:1}
+.fighter{display:flex;flex-direction:column;align-items:center;gap:4px}
+.fname{font:700 .8rem var(--mono);background:#000a;padding:1px 6px;text-align:center;max-width:220px}
+.hpbar{width:170px;height:16px;background:#000;box-shadow:0 0 0 2px #fff4;position:relative}
+.hpbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d6a,#ff8a5a);transition:width .4s}
+.hpbar span{position:absolute;inset:0;text-align:center;font:700 .72rem/16px var(--mono)}
+.combo{align-self:center;font:900 1.1rem var(--mono);color:var(--gold);text-shadow:2px 2px 0 #000}
+.combo span{animation:pop .4s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hurt{animation:hurt .45s}
+@keyframes hurt{0%,100%{filter:none;transform:none}20%{filter:brightness(3) saturate(0);transform:translateX(8px)}40%{transform:translateX(-8px)}60%{filter:brightness(2) hue-rotate(-40deg);transform:translateX(5px)}}
+.attack{animation:attack .4s}
+@keyframes attack{40%{transform:translateX(40px) scale(1.08)}}
+.attack2{animation:attack2 .4s}
+@keyframes attack2{40%{transform:translateX(-40px) scale(1.08)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,0)}80%{transform:translate(4px,0)}}
+.float{position:absolute;left:50%;top:40%;font:900 1.4rem var(--mono);text-shadow:2px 2px 0 #000;animation:floatup 1.2s forwards;z-index:3;pointer-events:none;white-space:nowrap}
+.float.dmg{color:#fff;left:72%}.float.crit{color:var(--gold);left:66%;font-size:1.7rem}.float.pts{color:#7dff8a;top:20%;left:58%;font-size:1.1rem}.float.hurtf{color:var(--red);left:18%}
+@keyframes floatup{0%{opacity:0;transform:translateY(10px)}15%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.mentor-mini{display:flex;gap:8px;align-items:center;padding:6px 10px;background:#0008}
+.mentor-mini .bubble{flex:1}
+.task{background:#fff8e8;color:#1b1225;padding:14px 16px 16px}
+.instr{font-weight:700;margin-bottom:10px;color:#4a2a10}
+.instr small{color:#8a5a3a}
+.sentence{font-size:clamp(1.15rem,2.7vw,1.5rem);line-height:2.25;background:#fff;padding:10px 12px;box-shadow:0 0 0 3px #d8c8a0;word-break:normal}
+.unit{display:inline-flex;align-items:baseline;white-space:nowrap}
+.f-a .unit{margin-right:0}
+.gap{display:inline-block;width:1.05em;min-width:20px;height:1.75em;margin:0 1px;padding:0;border:0;background:transparent;cursor:pointer;position:relative;vertical-align:-.45em;color:#d05a1a}
+.gap::before{content:"";position:absolute;left:50%;bottom:.42em;width:5px;height:5px;margin-left:-2px;background:#d8c8a0}
+.gap:hover::before{background:#ffa53a;width:7px;height:7px;margin-left:-3px}
+.gap.on::before{display:none}
+.gap.on::after{content:",";position:absolute;left:1px;bottom:.05em;font-size:1.5em;font-weight:900;line-height:1;color:#e0400a}
+.gap.lock.on::after{color:#1f8acf}
+.cm{border:0;background:#ffe0b0;color:#1b1225;font:900 1.35em/1 var(--font);padding:0 4px;margin:0 2px 0 0;cursor:pointer;box-shadow:0 0 0 2px #d8a060;min-width:24px;min-height:1.3em;vertical-align:-.1em}
+.cm.off{background:#ffd0d8;color:#ff3b5c;text-decoration:line-through;box-shadow:0 0 0 2px #ff3b5c}
+.cmx{font-weight:900}
+.cmx.hl{color:#fff;background:#ff6a1a;padding:0 5px;margin-left:1px;box-shadow:0 0 0 2px #1b1225;animation:pulse 1s infinite}
+@keyframes pulse{50%{background:#ffa53a}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:12px}
+.btn.opt{background:#5a4a86;color:#fff;text-align:left;font-family:var(--font);font-weight:700}
+.btn.opt.right{background:var(--green);color:#1b1225;opacity:1;filter:none}
+.btn.opt.wrongopt{background:var(--red);opacity:1;filter:none}
+.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:10px}
+.items{display:flex;flex-wrap:wrap}
+.btn.item{background:#e8dcff}
+.feedback{display:none;margin-top:12px;padding:12px 14px;box-shadow:0 0 0 3px var(--line)}
+.feedback.show{display:block;animation:pop .3s}
+.feedback.ok{background:#e4ffe8}.feedback.bad{background:#ffe8ec}
+.fb-h{font:900 1.2rem var(--mono)}
+.feedback.ok .fb-h{color:#1a8a3a}.feedback.bad .fb-h{color:#c0203a}
+.sol{font-size:1.15rem;margin:8px 0;background:#fff;padding:6px 10px;line-height:1.9}
+.legend{font-size:.85rem;color:#555}.legend b{margin:0 2px 0 10px}
+.ex{margin:8px 0;padding-left:1.2em}.ex li{margin:4px 0}
+.reward{background:#fff3c0;color:#5a3a00;padding:6px 10px;margin:8px 0;font-weight:700;box-shadow:0 0 0 2px #e0b040}
+/* Ergebnis */
+.result{position:relative;overflow:hidden;max-width:720px}
+.wintext{font-size:1.1rem}
+.bigstars{margin:10px 0}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.statgrid div{background:#0006;padding:8px}.statgrid b{display:block;font:900 1.3rem var(--mono);color:var(--gold)}.statgrid span{font-size:.8rem;color:var(--mut)}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;top:-12px;width:9px;height:9px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(560px) rotate(540deg);opacity:0}}
+.defeat .boss-stage svg{filter:drop-shadow(0 0 12px #ff4d6a)}
+/* Modal */
+.modal-bg{position:fixed;inset:0;background:#000b;z-index:50;display:flex;align-items:center;justify-content:center;padding:14px}
+.modal{background:var(--panel);box-shadow:0 0 0 4px var(--line),inset 0 0 0 3px #3d2f66;padding:18px 20px;max-width:520px;width:100%;max-height:90vh;overflow:auto;animation:pop .25s}
+.modal.wide{max-width:760px}
+.ask{font-size:1.05rem}
+.savecode{font:900 1.4rem var(--mono);letter-spacing:.08em;background:#fff;color:#1b1225;padding:10px;text-align:center;box-shadow:0 0 0 3px var(--line);word-break:break-all}
+.rulebook details{margin:8px 0;background:var(--panel2);padding:6px 10px;box-shadow:0 0 0 2px var(--line)}
+.rulebook summary{cursor:pointer;font-weight:700}
+.vres{padding:10px;margin:8px 0;font-weight:600}.vres.ok{background:#e4ffe8;color:#1a5a2a}.vres.bad{background:#ffe8ec;color:#8a1a2a}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1225;color:#fff;padding:10px 16px;box-shadow:0 0 0 3px var(--gold);z-index:60;transition:opacity .5s;max-width:90vw;text-align:center}
+.toast.out{opacity:0}
+/* Zertifikat */
+.cert-wrap{text-align:center}
+.cert{background:#fffaf0;color:#2a1d10;max-width:720px;margin:16px auto;padding:26px 30px;box-shadow:0 0 0 6px #b8862a,0 0 0 10px var(--line),inset 0 0 0 3px #e0c080;text-align:center}
+.cert-top{display:flex;align-items:center;justify-content:center;gap:12px}
+.cert-game{font:700 1rem var(--mono);color:#8a4a1a;margin:6px 0 12px}
+.cert-name{font:700 2rem Georgia,"Times New Roman",serif;color:#5a2a10;border-bottom:3px solid #c8a060;display:inline-block;padding:0 20px 2px;margin:6px 0}
+.cert-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.cert-grid div{background:#f6ecd4;padding:8px 4px}.cert-grid span{display:block;font-size:.75rem;color:#8a6a40}.cert-grid b{font-size:1rem}
+.cert-note{font-size:.9rem;padding:6px;background:#eef8ee}.cert-note.nt{background:#fff0d8}
+.cert-sign{display:flex;justify-content:space-around;margin:14px 0 6px;font-size:.78rem}
+.cert-sign div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cert-code{font:700 .95rem var(--mono);margin-top:10px}
+@media print{body{background:#fff}.noprint{display:none!important}.screen{padding:0}.cert{box-shadow:0 0 0 4px #b8862a;margin:0 auto}}
+/* Handy */
+@media (max-width:640px){
+  html,body{font-size:16px}
+  .screen{padding:8px 8px 30px}
+  .panel{padding:14px 12px}
+  .arena{min-height:150px;padding:10px 8px 6px}
+  .arena svg.px{width:auto;max-height:110px}
+  .foe.big svg.px{max-height:130px}
+  .hpbar{width:120px}
+  .opts{grid-template-columns:1fr}
+  .statgrid,.cert-grid{grid-template-columns:repeat(2,1fr)}
+  .trio{grid-template-columns:1fr}
+  .node{width:94px;min-height:96px}
+  .path{width:10px}
+  .avatars{grid-template-columns:repeat(2,1fr)}
+  .logo svg{width:92vw}
+  .maphead{position:static}
+  .cert{padding:16px 12px}.cert-name{font-size:1.5rem}
+}
+
+</style>
+</head>
+<body>
+<main id="app" class="screen"></main>
+<noscript><p style="padding:20px">Bitte JavaScript aktivieren, um das Spiel zu spielen.</p></noscript>
+<script>
+/* ===================== PIXEL-GRAFIK ===================== */
+/* Zeilen mit halber Breite werden gespiegelt (symmetrische Figuren). */
+const SPRITES = {
+  slime: { w: 16, pal: { o: "#1b1225", g: "#5fcf5f", h: "#c8ffc0", d: "#2f8f3f", w: "#ffffff", k: "#1b1225", m: "#3a1530" }, rows: [
+    "........", "........", "........", "........", "......oo", "....oogg", "...ogggg", "..oghggg",
+    "..oggggg", ".ogwwggg", ".ogwkggg", ".ogggggg", ".ogggmmm", "oggggggg", "oddddddd", ".ooooooo"] },
+  bat: { w: 16, pal: { o: "#1b1225", g: "#6b6b8a", h: "#9a9ab8", w: "#ffef6b", f: "#ffffff" }, rows: [
+    "........", "........", "......o.", "o.....oo", "oo...ogg", "ogo..ogg", "oggoogwg", "ogggoggg",
+    "oggggggg", "ogogogff", "o.o..ogg", ".....ogg", "......oo", "........", "........", "........"] },
+  ghost: { w: 16, pal: { o: "#1b1225", w: "#e8f0ff", k: "#1b1225", m: "#3a2a5a" }, rows: [
+    "........", "......oo", "....ooww", "...owwww", "..owwwww", "..owwwww", ".owkkwww", ".owkkwww",
+    ".owwwwww", ".owwwwmm", ".owwwwmm", ".owwwwww", "owwwwwww", "owwwwwww", "owwowwow", "oo.oo.oo"] },
+  imp: { w: 16, pal: { o: "#1b1225", r: "#e0533d", w: "#ffffff", k: "#1b1225", m: "#3a1020", f: "#ffffff", c: "#3d2b55" }, rows: [
+    "..o.....", "..oo....", "...ooooo", "...orrrr", "..orrrrr", "..orwkrr", "..orrrrr", "..orrmff",
+    "...orrrr", "....oooo", "...occcc", "..rocccc", ".r.occcc", "...occcc", "....or..", "....oo.."] },
+  // Avatare (Haarstil wird über Varianten erzeugt)
+  av_kurz: { w: 16, rows: [
+    "........", "....hhhh", "...hhhhh", "..hhhhhh", "..hhssss", "..hsssss", "..ssskss", "..ssssss",
+    "...ssssm", "....ssss", "...ccccc", "..sccccc", "..sccccc", "...bbbbb", "....bb..", "....oo.."] },
+  av_lang: { w: 16, rows: [
+    "........", "....hhhh", "...hhhhh", "..hhhhhh", ".hhhssss", ".hhsssss", ".hssskss", ".hssssss",
+    ".hhssssm", ".hh.ssss", ".hhccccc", ".hsccccc", "..sccccc", "...bbbbb", "....bb..", "....oo.."] },
+  av_dutt: { w: 16, rows: [
+    "......hh", ".....hhh", "....hhhh", "..hhhhhh", "..hhssss", "..hsssss", "..ssskss", "..ssssss",
+    "...ssssm", "....ssss", "...ccccc", "..sccccc", "..sccccc", "...bbbbb", "....bb..", "....oo.."] },
+  av_kappe: { w: 16, rows: [
+    "........", "....aaaa", "...aaaaa", "..aaaaaa", "aaaaaaaa", "..hsssss", "..ssskss", "..ssssss",
+    "...ssssm", "....ssss", "...ccccc", "..sccccc", "..sccccc", "...bbbbb", "....bb..", "....oo.."] },
+  av_locken: { w: 16, rows: [
+    "...h.hh.", "..hhhhhh", ".hhhhhhh", ".hhhhhhh", ".hhhssss", ".hhsssss", "..ssskss", "..ssssss",
+    "...ssssm", "....ssss", "...ccccc", "..sccccc", "..sccccc", "...bbbbb", "....bb..", "....oo.."] },
+  // Mentor:innen
+  hexe: { w: 16, pal: { p: "#6b3fa0", y: "#ffd34d", h: "#7a9a5a", s: "#cfe8b8", k: "#1b1225", n: "#9ac080", m: "#7a2a4a", d: "#3d2a6b", o: "#1b1225" }, rows: [
+    ".......p", "......pp", ".....ppp", "....pppp", "...ppyyp", "pppppppp", "..hsssss", "..hsskss",
+    "..hssssn", "..hhsssm", "...hssss", "..dddddd", ".sdddddd", ".sdddddd", "..dddddd", "....oo.."] },
+  zauberer: { w: 16, pal: { b: "#2f5fbf", y: "#ffd34d", s: "#f3c9a0", k: "#1b1225", w: "#f4f4f4", o: "#1b1225" }, rows: [
+    ".......b", "......bb", ".....bbb", "....bbyb", "...bbbbb", ".bbbbbbb", "..ssssss", "..ssskss",
+    "..ssssss", "..wwwwww", "..wwwwww", ".bwwwwww", ".bbbwwww", "..bbbwww", "...bbbww", "....oo.."] },
+  oma: { w: 16, pal: { g: "#c9c9d6", s: "#f3c9a0", k: "#3a2a2a", w: "#bfe6ff", m: "#c0504d", r: "#c0392b", d: "#9a86c9", o: "#1b1225" }, rows: [
+    "........", "......gg", ".....ggg", "...ggggg", "..gggggg", "..gsssss", "..sskwks", "..ssssss",
+    "...ssssm", "....ssss", "..rrrrrr", ".rrrrrrr", "..rddddd", "..dddddd", "..dddddd", "....oo.."] },
+  // Zwischenbosse (20 x 20)
+  wurm: { w: 20, pal: { o: "#1b1225", g: "#8a6a3a", y: "#c9a25a", w: "#ffffff", k: "#1b1225", m: "#3a1020", t: "#ffffff", b: "#2a6a8a" }, rows: [
+    "..........", "......oooo", ".....ogggg", "....oggggg", "...oggwwgg", "...oggwkgg", "...ogggggg", "...ogmtmtm",
+    "...oggmmmm", "....oggggg", ".....oyyyy", "....oggggg", "...ogggggg", "....oyyyyy", "...ogggggg", "..oggggggg",
+    "..oyyyyyyy", ".ogggggggg", "obbbbbbbbb", "bbbbbbbbbb"] },
+  spinne: { w: 20, pal: { o: "#1b1225", g: "#4a3a5a", r: "#ff4d4d", m: "#1b1225", w: "#ffffff", h: "#ff4d4d" }, rows: [
+    "..........", "o.........", ".o.......o", "..o.....og", "o..o...ogg", ".o..o.oggg", "..o..ogggg", "o..oogrgrg",
+    ".o.oggrgrg", "..oogggggg", "o..ogggmmm", ".o.oggmwmw", "..oogggggg", "o..ogggggg", ".o..oggggh", "..o..ogggg",
+    "...o..oggg", "..o....ooo", ".o........", "o........."] },
+  golem: { w: 20, pal: { o: "#1b1225", c: "#bff6ff", l: "#5fc8e0", y: "#ffe96b", d: "#1b5a7a", r: "#ff5fa0" }, rows: [
+    "..........", "......c..c", ".....cc.cc", "....oooooo", "....olllll", "....olyyll", "....olllll", "....oldddd",
+    "..oooooooo", ".ollllllll", "olllllllll", "olllllllrr", "olllllllrr", "oll.olllll", "oll.olllll", "ooo.olllll",
+    "....ollloo", "....olllo.", "...ooooo..", ".........."] },
+  harpyie: { w: 20, pal: { h: "#5a2a7a", s: "#e8c0a0", k: "#1b1225", m: "#a03050", f: "#7a8ab0", b: "#4a5a80", y: "#ffd34d" }, rows: [
+    "..........", "......hhhh", ".....hhhhh", "....hhssss", "....hsssks", "f...hsssss", "ff..hhsssm", "fff..hssss",
+    "ffffffbbbb", "fffffbbbbb", ".ffffbbbbb", "..fffbbbbb", "...ffbbbbb", "....fbbbbb", ".....bbbbb", "......bbbb",
+    "......yy..", ".....y.y..", "..........", ".........."] },
+  // Endbosse
+  graf: { w: 20, pal: { k: "#14101c", s: "#e6e0f0", r: "#ff2b4a", m: "#3a0010", w: "#ffffff", R: "#b0102a", c: "#2a1a3a" }, rows: [
+    "..........", "......kkkk", ".....kkkkk", "....kkkkkk", "....kssssk", "....ksssss", "....sssrss", "....ssssss",
+    "....sssmmw", ".....sssss", "..R..sssss", ".RR.cccccc", ".RRccccccw", "..cccccccw", ".ccccccccr", ".ccccccccw",
+    "cccccccccw", "cccccccccc", "Rccccccccc", "RRcccccccc"] },
+  kraken: { w: 20, pal: { n: "#1a2a5a", y: "#ffd34d", o: "#0c0814", i: "#3a2a7a", w: "#ffffff", k: "#0c0814" }, rows: [
+    "....nnnnnn", "...nnnnnnn", "...nnnnyyy", ".nnnnnnnnn", "...ooooooo", "..oiiiiiii", "..oiiwwiii", "..oiiwkiii",
+    "..oiiiiiii", "..oiiiiiii", "...oiiiiii", "...oiiiiii", "..oii.ii.i", ".oi..ii..i", ".oi..ii..i", "oi..ii..ii",
+    "oi..ii..i.", ".ii..ii...", "..i...i...", ".........."] },
+  daemon: { w: 20, pal: { o: "#1b1225", r: "#c8283a", y: "#ffe23a", m: "#2a0010", w: "#ffffff" }, rows: [
+    "o.........", "oo........", ".oo.......", "..oo..oooo", "...ooorrrr", "....orrrrr", "...orryyrr", "...orrrrrr",
+    "..orrmmmmm", "..ormwmwmw", "..ormmmymm", "..ormwmwmw", "...orrrrrr", ".oorrrrrrr", "orrrrrrrrr", "orr.orrrrr",
+    "oo..orrrrr", "....orrr..", "....oooo..", ".........."] },
+  // Symbole (volle Breite)
+  herz: { w: 7, pal: { r: "#ff3b5c", w: "#ffd0da" }, rows: [".rr.rr.", "rwrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."] },
+  herzleer: { w: 7, pal: { r: "#4a3a5a" }, rows: [".rr.rr.", "rrrrrrr", "rrrrrrr", ".rrrrr.", "..rrr..", "...r..."] },
+  trank: { w: 7, pal: { c: "#a0784a", o: "#1b1225", b: "#3fa9ff", w: "#d8f0ff" }, rows: ["..ccc..", "...o...", "..obo..", ".obbbo.", "obwbbbo", "obbbbbo", "obbbbbo", ".ooooo."] },
+  heiltrank: { w: 7, pal: { c: "#a0784a", o: "#1b1225", b: "#ff4d6d", w: "#ffd8e0" }, rows: ["..ccc..", "...o...", "..obo..", ".obbbo.", "obwbbbo", "obbbbbo", "obbbbbo", ".ooooo."] },
+  stern: { w: 7, pal: { y: "#ffd34d" }, rows: ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", "..yyy..", ".yy.yy.", "y.....y"] },
+  sternleer: { w: 7, pal: { y: "#a89cc0" }, rows: ["...y...", "..yyy..", "yyyyyyy", ".yyyyy.", "..yyy..", ".yy.yy.", "y.....y"] },
+  schloss: { w: 7, pal: { o: "#1b1225", g: "#9a9ab8", y: "#ffd34d" }, rows: ["..ooo..", ".o...o.", ".o...o.", "ggggggg", "ggg.ggg", "gggyggg", "ggggggg"] },
+  totenkopf: { w: 7, pal: { w: "#f4f4f4", k: "#1b1225" }, rows: [".wwwww.", "wwwwwww", "wkkwkkw", "wwwwwww", ".wwkww.", ".w.w.w.", "......."] },
+  beistrich: { w: 5, pal: { y: "#ffd34d" }, rows: [".yy..", "yyyy.", "yyyy.", ".yyy.", "..yy.", ".yy..", "y...."] },
+};
+
+const AVATARE = [
+  { name: "Kurz & frech", base: "av_kurz", pal: { h: "#6b4226", s: "#f3c9a0", k: "#1b1225", m: "#c0504d", c: "#3a7bd5", b: "#2a2a4a", o: "#1b1225" } },
+  { name: "Lange Mähne", base: "av_lang", pal: { h: "#1b1225", s: "#c68a5a", k: "#1b1225", m: "#a03a3a", c: "#d5443a", b: "#2a2a4a", o: "#1b1225" } },
+  { name: "Dutt-Power", base: "av_dutt", pal: { h: "#f0c850", s: "#f6d5b5", k: "#1b1225", m: "#c0504d", c: "#3aa05a", b: "#3a3a3a", o: "#1b1225" } },
+  { name: "Kapperl", base: "av_kappe", pal: { a: "#ffb020", h: "#3a2010", s: "#8a5a3a", k: "#1b1225", m: "#5a2020", c: "#f0d040", b: "#2a3a5a", o: "#1b1225" } },
+  { name: "Lockenkopf", base: "av_locken", pal: { h: "#c0502a", s: "#f6d5b5", k: "#1b1225", m: "#c0504d", c: "#8a4ad0", b: "#2a2a4a", o: "#1b1225" } },
+  { name: "Blauschopf", base: "av_lang", pal: { h: "#3a6aff", s: "#a8704a", k: "#1b1225", m: "#6a2a2a", c: "#20a0a0", b: "#3a2a3a", o: "#1b1225" } },
+];
+
+function spriteSVG(name, px, palOverride, cls) {
+  const sp = SPRITES[name];
+  if (!sp) return "";
+  const pal = Object.assign({}, sp.pal || {}, palOverride || {});
+  const w = sp.w, h = sp.rows.length;
+  let rects = "";
+  sp.rows.forEach((row, y) => {
+    const full = row.length >= w ? row : row + row.split("").reverse().join("");
+    for (let x = 0; x < w; x++) {
+      const ch = full[x];
+      if (!ch || ch === "." || !pal[ch]) continue;
+      // Laufweite zusammenfassen
+      let run = 1;
+      while (x + run < w && full[x + run] === ch) run++;
+      rects += `<rect x="${x}" y="${y}" width="${run}" height="1" fill="${pal[ch]}"/>`;
+      x += run - 1;
+    }
+  });
+  return `<svg class="px ${cls || ""}" viewBox="0 0 ${w} ${h}" width="${w * px}" height="${h * px}" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`;
+}
+function avatarSVG(i, px, cls) {
+  const a = AVATARE[i] || AVATARE[0];
+  return spriteSVG(a.base, px, a.pal, cls);
+}
+
+/* ===================== PIXELSCHRIFT (5 x 7) ===================== */
+const GLYPHS = {
+  A: [".###.", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"], B: ["####.", "#...#", "####.", "#...#", "#...#", "#...#", "####."],
+  C: [".####", "#....", "#....", "#....", "#....", "#....", ".####"], D: ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
+  E: ["#####", "#....", "####.", "#....", "#....", "#....", "#####"], F: ["#####", "#....", "####.", "#....", "#....", "#....", "#...."],
+  G: [".####", "#....", "#....", "#..##", "#...#", "#...#", ".####"], H: ["#...#", "#...#", "#####", "#...#", "#...#", "#...#", "#...#"],
+  I: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"], J: ["..###", "...#.", "...#.", "...#.", "#..#.", "#..#.", ".##.."],
+  K: ["#...#", "#..#.", "###..", "#..#.", "#...#", "#...#", "#...#"], L: ["#....", "#....", "#....", "#....", "#....", "#....", "#####"],
+  M: ["#...#", "##.##", "#.#.#", "#...#", "#...#", "#...#", "#...#"], N: ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
+  O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], P: ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."],
+  Q: [".###.", "#...#", "#...#", "#...#", "#.#.#", "#..#.", ".##.#"], R: ["####.", "#...#", "#...#", "####.", "#..#.", "#...#", "#...#"],
+  S: [".####", "#....", "#....", ".###.", "....#", "....#", "####."], T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+  U: ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."], V: ["#...#", "#...#", "#...#", "#...#", "#...#", ".#.#.", "..#.."],
+  W: ["#...#", "#...#", "#...#", "#...#", "#.#.#", "##.##", "#...#"], X: ["#...#", "#...#", ".#.#.", "..#..", ".#.#.", "#...#", "#...#"],
+  Y: ["#...#", "#...#", ".#.#.", "..#..", "..#..", "..#..", "..#.."], Z: ["#####", "....#", "...#.", "..#..", ".#...", "#....", "#####"],
+  "Ä": [".#.#.", ".###.", "#...#", "#####", "#...#", "#...#", "#...#"], "Ö": [".#.#.", ".###.", "#...#", "#...#", "#...#", "#...#", ".###."],
+  "Ü": [".#.#.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  0: [".###.", "#...#", "#..##", "#.#.#", "##..#", "#...#", ".###."], 1: ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."],
+  2: [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"], 3: ["####.", "....#", "....#", ".###.", "....#", "....#", "####."],
+  4: ["#...#", "#...#", "#...#", "#####", "....#", "....#", "....#"], 5: ["#####", "#....", "####.", "....#", "....#", "#...#", ".###."],
+  6: [".###.", "#....", "#....", "####.", "#...#", "#...#", ".###."], 7: ["#####", "....#", "...#.", "..#..", "..#..", "..#..", "..#.."],
+  8: [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."], 9: [".###.", "#...#", "#...#", ".####", "....#", "....#", ".###."],
+  "-": [".....", ".....", ".....", ".###.", ".....", ".....", "....."], "–": [".....", ".....", ".....", "#####", ".....", ".....", "....."],
+  ".": [".....", ".....", ".....", ".....", ".....", ".....", "..#.."], ",": [".....", ".....", ".....", ".....", ".....", "..#..", ".#..."],
+  "!": ["..#..", "..#..", "..#..", "..#..", "..#..", ".....", "..#.."], "?": [".###.", "#...#", "....#", "...#.", "..#..", ".....", "..#.."],
+  ":": [".....", "..#..", ".....", ".....", ".....", "..#..", "....."], "'": ["..#..", "..#..", ".....", ".....", ".....", ".....", "....."],
+  " ": ["...", "...", "...", "...", "...", "...", "..."],
+};
+function pixelText(str, px, color, shadow) {
+  str = String(str).toUpperCase();
+  let x = 0, rects = "", srects = "";
+  for (const ch of str) {
+    const g = GLYPHS[ch] || GLYPHS["?"];
+    g.forEach((row, y) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === "#") {
+        rects += `<rect x="${x + i}" y="${y}" width="1" height="1"/>`;
+      }
+    });
+    x += g[0].length + 1;
+  }
+  const w = Math.max(1, x - 1), h = 7;
+  const sh = shadow ? `<g fill="${shadow}" transform="translate(0.5 0.5)">${rects}</g>` : "";
+  return `<svg class="ptext" viewBox="0 0 ${w + 0.5} ${h + 0.5}" width="${(w + 0.5) * px}" height="${(h + 0.5) * px}" shape-rendering="crispEdges" role="img" aria-label="${str}">${sh}<g fill="${color}">${rects}</g></svg>`;
+}
+
+/* ===================== MUSIK & SOUNDEFFEKTE (Web Audio, Chiptune) ===================== */
+const SND = {
+  ctx: null, master: null, mus: null, sfx: null, noiseBuf: null,
+  musicOn: true, sfxOn: true, track: null, timer: null, step: 0, next: 0,
+  init() {
+    if (this.ctx) { if (this.ctx.state === "suspended") this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      this.ctx = new AC();
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.55; this.master.connect(this.ctx.destination);
+      this.mus = this.ctx.createGain(); this.mus.gain.value = 0.18; this.mus.connect(this.master);
+      this.sfx = this.ctx.createGain(); this.sfx.gain.value = 0.45; this.sfx.connect(this.master);
+      const len = this.ctx.sampleRate * 0.5;
+      this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+      const d = this.noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      if (this.wanted) this.music(this.wanted, true);
+    } catch (e) { this.ctx = null; }
+  },
+  freq(n) {
+    const m = n.match(/^([A-G])([#b]?)(-?\d)$/); if (!m) return 0;
+    const base = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0);
+    const midi = (parseInt(m[3]) + 1) * 12 + base;
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  },
+  tone(f, t, dur, type, dest, vol, slide) {
+    if (!this.ctx || !f) return;
+    const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
+  },
+  noise(t, dur, dest, vol, hp) {
+    if (!this.ctx) return;
+    const s = this.ctx.createBufferSource(); s.buffer = this.noiseBuf;
+    const f = this.ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hp || 1000;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(dest); s.start(t); s.stop(t + dur + 0.02);
+  },
+  play(name) {
+    if (!this.sfxOn || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01, d = this.sfx;
+    const arp = (notes, step, type, vol, dur) => notes.forEach((n, i) => this.tone(this.freq(n), t + i * step, dur || step * 1.6, type, d, vol));
+    switch (name) {
+      case "click": this.tone(880, t, 0.04, "square", d, 0.15); break;
+      case "toggle": this.tone(660, t, 0.05, "square", d, 0.18); break;
+      case "correct": arp(["E5", "B5"], 0.07, "square", 0.3); break;
+      case "wrong": this.tone(220, t, 0.3, "sawtooth", d, 0.25, 90); break;
+      case "hit": this.noise(t, 0.12, d, 0.5, 600); this.tone(160, t, 0.15, "square", d, 0.3, 50); break;
+      case "crit": arp(["C6", "G6"], 0.04, "square", 0.25); this.noise(t + 0.05, 0.18, d, 0.6, 400); break;
+      case "hurt": this.tone(330, t, 0.35, "square", d, 0.3, 70); this.noise(t, 0.1, d, 0.3, 2000); break;
+      case "potion": arp(["C5", "E5", "G5", "C6", "E6"], 0.05, "triangle", 0.35); break;
+      case "win": arp(["C5", "E5", "G5", "C6"], 0.11, "square", 0.3, 0.2); this.tone(this.freq("C6"), t + 0.5, 0.6, "triangle", d, 0.35); break;
+      case "bigwin": arp(["C5", "E5", "G5", "C6", "G5", "C6", "E6", "G6"], 0.1, "square", 0.28, 0.18); this.tone(this.freq("C7"), t + 0.85, 0.9, "triangle", d, 0.3); break;
+      case "lose": arp(["G4", "E4", "C4", "G3"], 0.16, "square", 0.3, 0.25); break;
+      case "roar": this.tone(110, t, 0.7, "sawtooth", d, 0.35, 45); this.noise(t, 0.6, d, 0.35, 200); break;
+      case "tick": this.tone(1200, t, 0.03, "square", d, 0.12); break;
+      case "unlock": arp(["G4", "C5", "E5", "G5"], 0.06, "square", 0.25); break;
+    }
+  },
+  TRACKS: {
+    map: { bpm: 112, mel: "E5 - G5 E5 C5 - D5 E5 F5 - E5 D5 C5 - - - D5 - F5 D5 B4 - C5 D5 E5 - D5 C5 G4 - - -",
+      bass: "C3 - C3 - G2 - G2 - F2 - F2 - C3 - C3 - G2 - G2 - D3 - D3 - G2 - G2 - G2 - B2 -", drum: "k - h - s - h - k - h - s - h h" },
+    level: { bpm: 126, mel: "A4 - C5 E5 A5 - G5 E5 F5 - E5 D5 E5 - - - A4 - C5 E5 G5 - F5 E5 D5 - B4 G4 A4 - - -",
+      bass: "A2 - A2 A3 A2 - A2 A3 F2 - F2 F3 E2 - E2 E3 A2 - A2 A3 A2 - A2 A3 G2 - G2 G3 E2 - E2 E3", drum: "k - h k s - h - k - h k s - h h" },
+    boss: { bpm: 148, mel: "D5 D5 F5 D5 A5 - G5 F5 E5 E5 G5 E5 C6 - A5 G5 F5 F5 A5 F5 D6 - C6 A5 G5 A5 G5 F5 E5 - C5 E5",
+      bass: "D2 D3 D2 D3 D2 D3 D2 D3 C2 C3 C2 C3 C2 C3 C2 C3 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 Bb1 Bb2 A1 A2 A1 A2 A1 A2 C2 C3", drum: "k h s h k k s h" },
+    end: { bpm: 140, mel: "E5 - B4 E5 G5 - F#5 E5 D5 - A4 D5 F#5 - E5 D5 C5 - G4 C5 E5 - D5 C5 B4 - D#5 F#5 B5 - - -",
+      bass: "E2 E3 E2 E3 E2 E3 E2 E3 D2 D3 D2 D3 D2 D3 D2 D3 C2 C3 C2 C3 C2 C3 C2 C3 B1 B2 B1 B2 B1 B2 B1 B2", drum: "k h s h k h s s" },
+  },
+  music(name, force) {
+    this.wanted = name;
+    if (!this.ctx) return;
+    if (!force && this.track === name && this.timer) return;
+    this.stopMusic();
+    if (!this.musicOn || !name) return;
+    const tr = this.TRACKS[name]; if (!tr) return;
+    this.track = name; this.step = 0; this.next = this.ctx.currentTime + 0.1;
+    const mel = tr.mel.split(" "), bass = tr.bass.split(" "), drum = tr.drum.split(" ");
+    const dt = 60 / tr.bpm / 2;
+    this.timer = setInterval(() => {
+      if (!this.ctx) return;
+      while (this.next < this.ctx.currentTime + 0.12) {
+        const i = this.step, t = this.next;
+        const m = mel[i % mel.length], b = bass[i % bass.length], dr = drum[i % drum.length];
+        if (m && m !== "-") this.tone(this.freq(m), t, dt * 0.9, "square", this.mus, 0.16);
+        if (b && b !== "-") this.tone(this.freq(b), t, dt * 0.95, "triangle", this.mus, 0.4);
+        if (dr === "k") this.tone(140, t, 0.12, "sine", this.mus, 0.6, 45);
+        if (dr === "s") this.noise(t, 0.09, this.mus, 0.25, 1500);
+        if (dr === "h") this.noise(t, 0.03, this.mus, 0.12, 6000);
+        this.step++; this.next += dt;
+      }
+    }, 30);
+  },
+  stopMusic() { if (this.timer) clearInterval(this.timer); this.timer = null; this.track = null; },
+  setMusic(on) { this.musicOn = on; if (on) this.music(this.wanted, true); else this.stopMusic(); },
+};
+
+/* ===================== SPIELLOGIK ===================== */
+"use strict";
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rnd = (n) => Math.floor(Math.random() * n);
+const pick = (a) => a[rnd(a.length)];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const app = () => document.getElementById("app");
+
+/* ---------- Regeln ---------- */
+const RULES = {
+  AUF: { name: "Aufzählung", kurz: "Gleichrangige Wörter und Wortgruppen werden durch Beistriche getrennt – vor und/oder/sowie aber nicht.",
+    text: "Werden gleichrangige Wörter oder Wortgruppen aneinandergereiht, trennt man sie durch Beistriche. Das gilt auch für gleichrangige Adjektive vor einem Nomen.",
+    merke: "Test: Kannst du „und“ dazwischensetzen? Dann sind die Teile gleichrangig – Beistrich!",
+    bsp: ["Im Kanal leben Ratten, Kröten und Fledermäuse.", "Ein langer, dunkler Gang lag vor uns."],
+    achtung: "Vor <b>und, oder, sowie, weder … noch, sowohl … als auch, entweder … oder</b> steht in einer Aufzählung <b>kein</b> Beistrich." },
+  GEG: { name: "Entgegenstellende Konjunktion", kurz: "Vor aber, doch, jedoch, sondern steht immer ein Beistrich.",
+    text: "Vor Konjunktionen, die einen Gegensatz ausdrücken – <b>aber, doch, jedoch, sondern</b> –, steht immer ein Beistrich. Das gilt für Wörter, Wortgruppen und ganze Sätze.",
+    merke: "Auch bei Paaren: <b>nicht nur …, sondern auch</b> · <b>zwar …, aber</b> · <b>einerseits …, andererseits</b> · <b>teils …, teils</b>",
+    bsp: ["Die Ratte ist klein, aber gemein.", "Das ist keine Wurstsemmel, sondern eine Leberkässemmel."],
+    achtung: "Der Beistrich steht <b>vor</b> der Konjunktion, nicht danach." },
+  ANR: { name: "Anrede", kurz: "Anreden werden durch Beistrich abgetrennt – eingeschoben mit zwei Beistrichen.",
+    text: "Wird jemand direkt angesprochen, trennt man die Anrede durch Beistrich ab – am Satzanfang, am Ende oder eingeschoben (dann mit zwei Beistrichen).",
+    merke: "Eingeschobene Anrede = Beistrich davor UND danach: „Weißt du, Kommasius, wo der Ausgang ist?“",
+    bsp: ["Lisa, komm sofort hierher!", "Pass auf, Max!"],
+    achtung: "Auch Anreden wie „liebe Hexe“ oder „du Schleimbeutel“ werden abgetrennt." },
+  AUS: { name: "Ausruf / Interjektion", kurz: "Hervorgehobene Ausrufe und Interjektionen (hilfe, igitt, juhu …) werden abgetrennt.",
+    text: "Hervorgehobene Ausrufe und Empfindungswörter (Interjektionen) wie <b>hilfe, igitt, juhu, autsch, hoppla, oje, pfui</b> werden durch Beistrich vom übrigen Satz getrennt.",
+    merke: "Der Beistrich steht direkt nach dem Ausruf.",
+    bsp: ["Igitt, hier riecht es nach altem Fisch!", "Juhu, wir haben den Schlüssel gefunden!"] },
+  BEK: { name: "Bekräftigung / Stellungnahme", kurz: "Bekräftigungen und Stellungnahmen (ja, nein, doch, danke, genau …) werden abgetrennt.",
+    text: "Wörter wie <b>ja, nein, doch, danke, genau, gewiss</b>, die eine Antwort oder Stellungnahme ausdrücken, werden durch Beistrich abgetrennt, wenn sie vor dem Satz stehen.",
+    bsp: ["Ja, ich bin bereit.", "Nein, danke, ich esse keine Kanalratten."] },
+  HS: { name: "Satzreihe (gereihte Hauptsätze)", kurz: "Hauptsätze ohne Konjunktion werden durch Beistrich getrennt; vor „denn“ steht immer ein Beistrich.",
+    text: "Stehen vollständige Hauptsätze ohne Konjunktion nebeneinander, trennt man sie durch Beistrich. Vor <b>denn</b> steht immer ein Beistrich.",
+    merke: "Hauptsatz = eigenes Subjekt + eigenes konjugiertes Verb (meist an 2. Stelle).",
+    bsp: ["Die Spinne wartete, die Fliegen zitterten.", "Wir müssen leise sein, denn die Spinne hört alles."],
+    achtung: "Werden Hauptsätze mit <b>und</b> oder <b>oder</b> verbunden, ist der Beistrich freigestellt – solche Sätze kommen in diesem Spiel nicht vor." },
+  NS: { name: "Konjunktionalsatz (Nebensatz)", kurz: "Nebensätze mit Konjunktion (dass, weil, obwohl, wenn …) werden abgetrennt – eingeschoben mit zwei Beistrichen.",
+    text: "Nebensätze, die mit einer unterordnenden Konjunktion beginnen (<b>dass, weil, obwohl, wenn, als, nachdem, bevor, während, damit, sodass, falls, sobald, seit, bis</b>), werden vom Hauptsatz durch Beistrich getrennt – egal, ob sie vor, nach oder mitten im Hauptsatz stehen.",
+    merke: "Erkennungszeichen: Das konjugierte Verb steht am Ende des Nebensatzes. Eingeschobener Nebensatz = zwei Beistriche. Auch <b>je …, desto</b>.",
+    bsp: ["Obwohl es regnete, zog die Heldin los.", "Die Hexe hat, als sie jung war, im Gemeindebau gewohnt."],
+    achtung: "Bei mehrteiligen Konjunktionen (<b>ohne dass, als ob, sodass, anstatt dass</b>) steht der Beistrich <b>vor</b> dem ganzen Ausdruck." },
+  REL: { name: "Relativsatz", kurz: "Relativsätze werden abgetrennt – am Anfang und am Ende; eine Präposition gehört mit in den Relativsatz.",
+    text: "Relativsätze beziehen sich auf ein Wort im Satz und beginnen mit einem Relativpronomen (<b>der, die, das, welcher, dessen, deren, wer, was, wo</b>). Sie werden durch Beistrich abgetrennt – eingeschoben mit zwei Beistrichen.",
+    merke: "Steht eine Präposition vor dem Relativpronomen, kommt der Beistrich <b>vor</b> die Präposition: „der Hof, in dem …“",
+    bsp: ["Die Bim, die nach Hütteldorf fährt, wird von einem Kobold gelenkt.", "Alles, was glänzt, sammelt die Spinne."],
+    achtung: "Vergiss den schließenden Beistrich nicht, wenn der Hauptsatz weitergeht!" },
+  IFS: { name: "Indirekter Fragesatz", kurz: "Indirekte Fragesätze mit ob oder einem Fragewort (wer, wo, wie …) werden abgetrennt.",
+    text: "Indirekte Fragesätze sind Nebensätze, die mit <b>ob</b> oder einem Fragewort (<b>wer, was, wo, wann, wie, warum, welche …</b>) eingeleitet werden. Sie werden durch Beistrich abgetrennt.",
+    merke: "Mehrere Nebensätze hintereinander? Jeder wird abgetrennt. Gleichrangige Nebensätze, die mit <b>und/oder</b> verbunden sind, trennt man aber <b>nicht</b>.",
+    bsp: ["Niemand wusste, ob die Spinne Mehlspeisen mag.", "Ich glaube, dass die Spinne schläft, weil es so still ist."] },
+  INF: { name: "Infinitivgruppe", kurz: "Erweiterte Infinitivgruppen werden seit 2024 immer abgetrennt – ebenso „zu“-Infinitive mit um, ohne, statt, als oder Verweiswort.",
+    text: "Seit dem Amtlichen Regelwerk 2024 gilt: <b>Erweiterte Infinitivgruppen</b> (zu + Infinitiv + mindestens ein weiteres Wort) werden <b>immer</b> durch Beistrich abgetrennt.",
+    merke: "Auch ein einfaches „zu“ + Infinitiv braucht einen Beistrich, wenn es mit <b>um, ohne, statt, anstatt, außer, als</b> eingeleitet wird oder ein Wort wie <b>es, daran, darauf</b> oder ein Nomen darauf hinweist.",
+    bsp: ["Wir beschlossen, den Golem mit einem Kipferl zu bestechen.", "Max dachte nicht daran, aufzugeben."],
+    achtung: "<b>haben, sein, scheinen, brauchen + zu</b> bilden gemeinsam das Prädikat – kein Beistrich: „Du brauchst keine Angst zu haben.“" },
+  PART: { name: "Partizipgruppe", kurz: "Partizipgruppen als Nachtrag am Satzende, als Zusatz nach einem Nomen/Pronomen oder mit hinweisendem Wort werden abgetrennt.",
+    text: "Partizipgruppen (Partizip + weitere Wörter) <b>müssen</b> in drei Fällen abgetrennt werden: als <b>Nachtrag am Satzende</b>, als <b>Zusatz nach einem Nomen oder Pronomen</b> und wenn ein <b>hinweisendes Wort</b> (so, genau so) sie ankündigt.",
+    merke: "Zusatz nach einem Nomen = zwei Beistriche: „Die Hexe, vom Regen völlig durchnässt, betrat die Höhle.“",
+    bsp: ["Er stürmte in die Höhle, laut um Hilfe schreiend.", "So, mit Kristallen beladen, machten wir uns auf den Heimweg."],
+    achtung: "In allen anderen Fällen ist der Beistrich freigestellt – das kommt hier nicht vor. Ein <b>einzelnes Partizip</b> („Lachend lief sie davon“) wird nie abgetrennt." },
+  APP: { name: "Apposition (Beisatz)", kurz: "Appositionen werden abgetrennt – mitten im Satz mit zwei Beistrichen.",
+    text: "Eine Apposition ist ein nachgestelltes Nomen (meist im gleichen Fall), das ein anderes Nomen näher erklärt. Sie wird durch Beistrich abgetrennt – mitten im Satz mit zwei Beistrichen.",
+    merke: "Probe: Lässt man die Apposition weg, bleibt der Satz vollständig.",
+    bsp: ["Interpunktia, die älteste Hexe Wiens, trinkt ihre Melange kalt.", "Wir wohnen in Rudolfsheim-Fünfhaus, dem 15. Bezirk."],
+    achtung: "<b>Enge Apposition</b> (Bezeichnung + Name: „die Hexe Interpunktia“, „meine Freundin Lisa“) – <b>kein</b> Beistrich!" },
+  NACH: { name: "Nachgestellte Erläuterung", kurz: "Erläuterungen mit nämlich, und zwar, das heißt, zum Beispiel, insbesondere … werden abgetrennt.",
+    text: "Nachgestellte Erläuterungen, die mit <b>nämlich, und zwar, das heißt, zum Beispiel, insbesondere, besonders</b> eingeleitet werden, trennt man durch Beistrich ab.",
+    merke: "Der Beistrich steht <b>vor</b> dem einleitenden Wort – nicht danach.",
+    bsp: ["Sie fürchtet nur eines, nämlich Tauben.", "Wir brauchen Proviant, und zwar sofort."] },
+  HER: { name: "Herausstellung", kurz: "Herausgestellte Satzglieder, die durch ein Pronomen oder Adverb wieder aufgenommen werden, werden abgetrennt.",
+    text: "Wird ein Satzglied an den Anfang oder ans Ende herausgestellt und durch ein Pronomen oder Adverb (<b>der, die, das, da, dort, dieser</b>) wieder aufgenommen, setzt man einen Beistrich.",
+    merke: "Typisch für gesprochene Sprache: „Der Golem, der ist gar nicht so gefährlich.“",
+    bsp: ["Den Kristall, den nehmen wir mit.", "Er ist wirklich riesig, dieser Golem."] },
+  DIR: { name: "Direkte Rede (Begleitsatz)", kurz: "Nachgestellte oder eingeschobene Begleitsätze werden durch Beistrich von der direkten Rede getrennt.",
+    text: "Ein <b>nachgestellter</b> oder <b>eingeschobener</b> Begleitsatz wird durch Beistrich von der direkten Rede getrennt. Der Beistrich steht <b>nach</b> dem schließenden Anführungszeichen – auch nach ? und !",
+    merke: "Steht der Begleitsatz <b>vor</b> der direkten Rede, folgt ein <b>Doppelpunkt</b> – kein Beistrich: Max seufzte: „Noch so viele Stufen.“",
+    bsp: ["„Hast du den Schlüssel?“, fragte Max.", "„Das“, flüsterte Kommasius, „ist die Harpyie.“"],
+    achtung: "Im Spiel hängen die Anführungszeichen am Wort – du setzt den Beistrich also in die Lücke danach." },
+  DAT: { name: "Orts-, Datums- und Wohnungsangabe", kurz: "Mehrteilige Orts-, Datums- und Wohnungsangaben werden durch Beistriche gegliedert.",
+    text: "Mehrteilige Orts-, Datums- und Wohnungsangaben werden durch Beistriche gegliedert: zwischen Ort und Datum, zwischen Wochentag und Datum und zwischen Ort und Straße.",
+    merke: "Der Beistrich <b>nach</b> einer solchen Angabe ist freigestellt – deshalb steht sie im Spiel immer am Satzende.",
+    bsp: ["Wien, 29. November 2026", "Die Hexe wohnt in Wien, Meiselstraße 13."],
+    achtung: "Innerhalb eines einfachen Datums („3. März 2025“) steht <b>kein</b> Beistrich." },
+  VGL: { name: "Vergleichssatz (als / wie)", kurz: "Bei Vergleichen mit als/wie steht nur dann ein Beistrich, wenn ein Nebensatz folgt.",
+    text: "Bei Vergleichen mit <b>als</b> oder <b>wie</b> steht nur dann ein Beistrich, wenn ein <b>Nebensatz</b> (mit konjugiertem Verb) folgt – auch bei <b>als ob</b> und „als“ + Verb („als wäre“).",
+    merke: "Vergleicht man nur Satzglieder, steht <b>kein</b> Beistrich: „größer als der Steffl“, „so schnell wie möglich“.",
+    bsp: ["Das Monster ist größer, als ich dachte.", "Er tat so, als ob er schliefe."],
+    achtung: "Verkürzte Vergleiche ohne Verb („später als gedacht“) bekommen keinen Beistrich." },
+};
+const TRAPINFO = {
+  SP: "Zwischen Satzgliedern steht kein Beistrich – auch nicht nach einem langen Subjekt oder einer langen Orts- oder Zeitangabe am Satzanfang.",
+  UND: "Vor <b>und, oder, sowie, weder … noch, sowohl … als auch, entweder … oder</b> steht kein Beistrich, wenn sie gleichrangige Wörter, Wortgruppen oder Prädikate verbinden.",
+  ADJ: "Diese Adjektive sind nicht gleichrangig („Wiener“ gehört eng zum Nomen) – man kann kein „und“ dazwischensetzen, also kein Beistrich.",
+  NSU: "Gleichrangige Nebensätze, die mit <b>und</b> oder <b>oder</b> verbunden sind, werden nicht durch Beistrich getrennt.",
+  KONJ: "Mehrteilige Konjunktionen (<b>ohne dass, als ob, sodass, anstatt dass</b>) werden nicht getrennt – der Beistrich steht vor dem ganzen Ausdruck.",
+  VGL: "Vergleich ohne Nebensatz (kein konjugiertes Verb) – kein Beistrich vor <b>als</b> oder <b>wie</b>.",
+  INF: "<b>haben, sein, scheinen, brauchen + zu + Infinitiv</b> bilden gemeinsam das Prädikat – kein Beistrich.",
+  PART: "Ein einzelnes Partizip oder ein Partizip als Attribut vor einem Nomen wird nicht abgetrennt.",
+  APP: "Enge Apposition (Bezeichnung + Name wie „die Hexe Interpunktia“) – kein Beistrich.",
+  DAT: "Innerhalb einer einfachen Datumsangabe (Tag Monat Jahr) steht kein Beistrich.",
+  REL: "Die Präposition gehört zum Relativsatz – der Beistrich steht vor der Präposition, nicht danach.",
+  GRP: "Diese Wortgruppe gehört zusammen – innerhalb steht kein Beistrich (auch nicht nach um/ohne/statt oder nach „zum Beispiel“, „und zwar“, „nämlich“).",
+  X: "An dieser Stelle steht kein Beistrich.",
+};
+const FALLEN = {
+  "1.4": { title: "Fallenraum: Wo KEIN Beistrich steht", items: ["Satzglieder werden nicht getrennt – auch lange nicht: „Der Zauberer mit dem Bart bis zum Boden schlief.“", "Vor <b>und, oder, sowie, weder … noch, sowohl … als auch</b> kein Beistrich.", "Nicht gleichrangige Adjektive: „ein großes Wiener Schnitzel“."] },
+  "2.5": { title: "Fallenraum: Satzgefüge-Fallen", items: ["Gleichrangige Nebensätze mit <b>und/oder</b>: „…, dass er kommt und dass er Kipferl mitbringt.“", "Mehrteilige Konjunktionen bleiben zusammen: „…, ohne dass …“, „…, als ob …“", "Verbindet <b>und</b> nur zwei Prädikate desselben Subjekts, steht kein Beistrich: „Wir öffneten die Tür und gingen hinein.“"] },
+  "3.5": { title: "Fallenraum: Kristallklare Fallen", items: ["<b>haben, sein, scheinen, brauchen + zu</b>: „Du brauchst keine Angst zu haben.“", "Einzelnes Partizip oder Partizip als Attribut: „Lachend lief Lisa davon.“", "Enge Apposition: „Unser Zauberer Kommasius“, „meine Freundin Lisa“."] },
+  "4.4": { title: "Großer Fallenraum: Alles gemischt", items: ["Vergleich ohne Nebensatz: „größer als ein Bus“", "Einfaches Datum: „am 6. Dezember 2026“", "Und alle Fallen der letzten Welten – Augen auf!"] },
+};
+const CONFUSE = { HS: ["GEG"], GEG: ["HS"], NS: ["IFS", "VGL"], IFS: ["NS", "REL"], REL: ["IFS"], VGL: ["NS"], PART: ["NACH", "APP"], NACH: ["PART", "APP"], APP: ["NACH", "PART"], AUS: ["BEK"], BEK: ["AUS"], HER: ["APP"] };
+
+/* ---------- Welt & Level ---------- */
+const MPAL = {
+  1: { slime: {}, bat: {}, ghost: {}, imp: {} },
+  2: { slime: { g: "#f0903a", h: "#ffd0a0", d: "#a0501a" }, ghost: { w: "#cfe4ff" }, imp: { r: "#c050c8" }, bat: { g: "#8a5a3a", h: "#b08060" } },
+  3: { slime: { g: "#4ad0e0", h: "#c0f8ff", d: "#2a7a9a" }, bat: { g: "#8a5ad0", h: "#b090f0" }, ghost: { w: "#e2d4ff" }, imp: { r: "#2fa79a" } },
+  4: { slime: { g: "#8a8aa0", h: "#d0d0e0", d: "#4a4a60" }, ghost: { w: "#fff0c0" }, imp: { r: "#c06a3a" }, bat: { g: "#3a3a5a", h: "#6a6a8a" } },
+};
+const LEVELS = {
+  "1.1": { t: "Aufzählungen", r: "AUF", mon: "Schleimling Stinkstrich", sp: "slime", w: 1 },
+  "1.2": { t: "Aber, sondern, doch", r: "GEG", mon: "Gully-Fledermaus Flatterkomma", sp: "bat", w: 1 },
+  "1.3": { t: "Anrede, Ausruf, Bekräftigung", r: "ANR", rules: ["ANR", "AUS", "BEK"], mon: "Kanalgeist Brüllbert", sp: "ghost", w: 1 },
+  "1.4": { t: "Fallenraum", falle: true, mon: "Stolperkobold", sp: "imp", w: 1 },
+  "2.1": { t: "Satzreihe", r: "HS", mon: "Stiegenhaus-Schleim", sp: "slime", w: 2 },
+  "2.2": { t: "Konjunktionalsätze", r: "NS", mon: "Waschküchengeist", sp: "ghost", w: 2 },
+  "2.3": { t: "Relativsätze", r: "REL", mon: "Liftkobold Lotti", sp: "imp", w: 2 },
+  "2.4": { t: "Indirekte Fragesätze", r: "IFS", mon: "Dachboden-Fledermaus", sp: "bat", w: 2 },
+  "2.5": { t: "Fallenraum", falle: true, mon: "Mistkübel-Schleim", sp: "slime", w: 2 },
+  "3.1": { t: "Infinitivgruppen", r: "INF", mon: "Kristallschleim", sp: "slime", w: 3 },
+  "3.2": { t: "Partizipgruppen", r: "PART", mon: "Glitzerfledermaus", sp: "bat", w: 3 },
+  "3.3": { t: "Apposition", r: "APP", mon: "Echo-Geist", sp: "ghost", w: 3 },
+  "3.4": { t: "Erläuterung & Herausstellung", r: "NACH", rules: ["NACH", "HER"], mon: "Höhlenkobold Grummel", sp: "imp", w: 3 },
+  "3.5": { t: "Fallenraum", falle: true, mon: "Spiegelschleim", sp: "slime", w: 3, pal: { g: "#c0c8d8", h: "#ffffff", d: "#7a8090" } },
+  "4.1": { t: "Direkte Rede", r: "DIR", mon: "Glockengeist Bimbam", sp: "ghost", w: 4 },
+  "4.2": { t: "Orts- & Datumsangaben", r: "DAT", mon: "Dachziegel-Kobold", sp: "imp", w: 4 },
+  "4.3": { t: "Vergleiche mit als & wie", r: "VGL", mon: "Turmfledermaus", sp: "bat", w: 4 },
+  "4.4": { t: "Großer Fallenraum", falle: true, mon: "Wasserspeier-Schleim", sp: "slime", w: 4 },
+};
+const BOSSES = {
+  B1: { name: "Der Listenwurm aus dem Wienfluss", sp: "wurm", w: 1, taunt: "Ich bin der Listenwurm! Ich fresse Beistriche Punkte Strichpunkte Fragezeichen Rufzeichen und und und …", win: "Der Listenwurm verschluckt sich an einem Beistrich und plumpst zurück in den Wienfluss!" },
+  B2: { name: "Die Gemeindebau-Spinne", sp: "spinne", w: 2, taunt: "In meinem Netz verheddert sich jeder Nebensatz. Na los, versuch's doch …", win: "Das Netz reißt! Die Spinne flüchtet in den hintersten Winkel der Waschküche." },
+  B3: { name: "Der Einschub-Golem", sp: "golem", w: 3, taunt: "GOLEM. MAG. KEINE. EINSCHÜBE. GOLEM. ZERSTÖRT. ALLE. BEISTRICHE.", win: "Der Golem zerfällt in tausend Kristalle – und darin funkeln die gestohlenen Beistriche!" },
+  B4: { name: "Die Harpyie vom Stephansdom", sp: "harpyie", w: 4, taunt: "„Niemand“, ruft die Harpyie, „kommt an mir vorbei!“", win: "Die Harpyie flattert davon. Der Weg zur Turmspitze ist frei!" },
+};
+const ENDBOSSES = [
+  { name: "Graf Beistrichula", sp: "graf", taunt: "Ich sauge jedem Satz den letzten Beistrich aus! Muahaha!" },
+  { name: "Der Kommandant", sp: "kraken", taunt: "Alle Mann an Deck! Ab heute gilt: Kein Komma mehr!" },
+  { name: "Interpunktus der Verschlinger", sp: "daemon", taunt: "ICH VERSCHLINGE JEDES SATZZEICHEN DIESES BEZIRKS!" },
+];
+const WORLDS = [
+  { n: 1, name: "Die Kanäle unter der Schmelz", levels: ["1.1", "1.2", "1.3", "1.4"], boss: "B1",
+    intro: "Unter der Schmelz liegt ein Gewirr aus alten Kanälen, das bis zum Wienfluss reicht. Hier unten haben sich die ersten Beistrichmonster versteckt – und sie stinken fürchterlich." },
+  { n: 2, name: "Das Labyrinth unterm Gemeindebau", levels: ["2.1", "2.2", "2.3", "2.4", "2.5"], boss: "B2",
+    intro: "Unter einem riesigen Gemeindebau verzweigen sich Keller, Waschküchen und Stiegenhäuser zu einem Labyrinth. Hier verheddern sich die Sätze – und eine Spinne wartet." },
+  { n: 3, name: "Die Kristallhöhlen des Nibelungenviertels", levels: ["3.1", "3.2", "3.3", "3.4", "3.5"], boss: "B3",
+    intro: "Tief unter dem Nibelungenviertel glitzern geheime Kristallhöhlen. Hier schieben sich Wortgruppen in die Sätze – wer sie erkennt, kommt weiter." },
+  { n: 4, name: "Der Aufstieg auf den Steffl", levels: ["4.1", "4.2", "4.3", "4.4"], boss: "B4",
+    intro: "Die Monster sind geflohen – hinauf auf den Stephansdom! Stufe um Stufe geht es nach oben, wo die Harpyie den Weg zur Turmspitze bewacht." },
+];
+const ORDER = [];
+WORLDS.forEach((w) => { ORDER.push(...w.levels, w.boss); });
+ORDER.push("E");
+const MAXSTARS = ORDER.length * 3;
+const RANKS = [[0, "Neu im Grätzl"], [10, "Schmelz-Lehrling"], [24, "Grätzl-Profi"], [40, "Beistrich-Ass"], [55, "Bezirkslegende"], [64, "Legende vom Fünfzehnten"]];
+
+const MENTORS = [
+  { id: "hexe", name: "Hexe Interpunktia", sp: "hexe",
+    intro: ["Na, da bist du ja endlich. Pass auf, ich erklär's nur einmal – na gut, zweimal.", "Hörst, das ist wichtig. Schau her:", "Mein Kräutertee wird kalt, also schnell:"],
+    ok: ["Na also, geht ja!", "Ned schlecht!", "Passt. Weiter so.", "Siehst, du kannst es eh.", "Sauber!", "Das war ein Treffer!"],
+    bad: ["Na geh. Schau dir's nochmal an.", "Daneben – passiert den Besten.", "Ui. Lies die Erklärung, dann sitzt's.", "Kopf hoch, das lernst du noch."],
+    win: ["Gar ned so schlecht. Ich bin fast stolz.", "Na bitte. Ich hab's ja gewusst."] },
+  { id: "zauberer", name: "Meister Kommasius", sp: "zauberer",
+    intro: ["Ah, hallo! Wo war ich? Ach ja – die Regel!", "Ich hab das irgendwo aufgeschrieben … ah, hier:", "Moment, meine Brille … ich hab sie auf? Wunderbar. Also:"],
+    ok: ["Ausgezeichnet! Genau so hätte ich es auch … glaube ich.", "Bravo! Wie hieß die Regel noch? Egal – richtig!", "Fantastisch!", "Großartig, wirklich großartig!", "Treffer! Hast du das gesehen? Ich nicht, aber bravo!"],
+    bad: ["Hoppla! Das passiert mir auch ständig.", "Hm, nicht ganz. Lies nach, ich tu's auch.", "Fast! Also … nicht wirklich fast. Aber beinahe fast.", "Macht nichts! Fehler sind Zaubertränke fürs Gehirn."],
+    win: ["Du bist ein Naturtalent! Wie war noch dein Name?", "Ein Sieg! Den schreib ich mir auf … wo ist mein Stift?"] },
+  { id: "oma", name: "Oma Strichhexe", sp: "oma",
+    intro: ["Komm her, Schatzerl, nimm dir ein Kekserl. Und jetzt hör gut zu:", "So, jetzt machen wir's uns gemütlich und lernen was:", "Keine Angst, das ist einfacher als Vanillekipferl backen:"],
+    ok: ["Brav, Schatzerl!", "Na bitte, wie ein Profi!", "Dafür kriegst du ein extra Kekserl.", "Wunderbar gemacht!", "So g'hört sich das!"],
+    bad: ["Macht nix, Schatzerl, aus Fehlern lernt man.", "Oje. Schau dir die Erklärung in Ruhe an.", "Nicht schlimm – nächstes Mal klappt's.", "Durchatmen, Kekserl essen, weiter geht's."],
+    win: ["Ich bin so stolz auf dich, Schatzerl!", "Das muss ich gleich der ganzen Stiege erzählen!"] },
+];
+const mentorById = (id) => MENTORS.find((m) => m.id === id) || MENTORS[0];
+
+const STORY_INTRO = [
+  ["hexe", "Servus! Ich bin Interpunktia, die Hexe vom Meiselmarkt. Gut, dass du da bist – wir haben ein riesiges Problem."],
+  ["zauberer", "Heute Nacht haben die Beistrichmonster ALLE Beistriche aus dem 15. Bezirk gestohlen! Ich hab's genau gesehen … glaube ich."],
+  ["oma", "Seitdem steht auf der Tafel vom Gasthaus „Komm wir essen Opa!“, Schatzerl. Der arme Opa traut sich gar nicht mehr hinaus."],
+  ["hexe", "Die Monster haben sich verkrochen: in den Kanälen unter der Schmelz, im Labyrinth unterm Gemeindebau, in den Kristallhöhlen des Nibelungenviertels – und ganz oben auf dem Steffl."],
+  ["zauberer", "In jedem Level zeigen wir dir eine Regel. Für jeden richtig gesetzten Beistrich kriegt ein Monster eins drauf!"],
+  ["oma", "Und wenn's einmal nicht klappt, ist das kein Beinbruch. Dann hilft ein Hinweis-Trank. Auf geht's – der Fünfzehnte schlägt zurück!"],
+];
+const STORY_END = [
+  [null, "Mit einem letzten, gewaltigen Beistrich-Treffer stürzen die drei Monster von der Turmspitze – und lösen sich in eine Wolke aus Satzzeichen auf."],
+  ["hexe", "Na bitte. Ich hab ja immer gewusst, dass du das schaffst. … Na gut, fast immer."],
+  ["zauberer", "Schau! Die Beistriche kehren zurück – auf die Speisekarten, auf die Plakate bei der Stadthalle, in die Schulhefte!"],
+  ["oma", "Und auf der Tafel vom Gasthaus steht wieder „Komm, wir essen, Opa!“. Der Opa ist gerettet, Schatzerl!"],
+  ["hexe", "Der Fünfzehnte hat zurückgeschlagen. Hol dir dein Zertifikat – du hast es dir verdient."],
+];
+
+/* ---------- Satzpool einlesen ---------- */
+const POOLS = {};
+function parseSentence(line, def, lid) {
+  let rule = def;
+  const m = line.match(/^\[([A-Z]+)\]\s*/);
+  if (m) { rule = m[1]; line = line.slice(m[0].length); }
+  const raw = line.trim().split(/\s+/);
+  const tokens = [], commas = {}, traps = {};
+  raw.forEach((t, i) => {
+    let mm;
+    if ((mm = t.match(/\^([A-Z]*)$/))) { t = t.slice(0, -mm[0].length); if (i < raw.length - 1) traps[i] = mm[1] || "SP"; }
+    else if ((mm = t.match(/,(#([A-Z]+))?$/)) && i < raw.length - 1) { t = t.slice(0, -mm[0].length); commas[i] = RULES[mm[2]] ? mm[2] : (RULES[rule] ? rule : "AUF"); }
+    tokens.push(t);
+  });
+  if (!tokens.length) return null;
+  return { tokens, commas, traps, rule, lid, key: lid + "|" + line };
+}
+function parsePools() {
+  for (const id in SATZPOOL) {
+    const def = LEVELS[id] && LEVELS[id].r ? LEVELS[id].r : null;
+    POOLS[id] = SATZPOOL[id].split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//")).map((l) => parseSentence(l, def, id)).filter(Boolean);
+  }
+}
+
+/* ---------- Spielstand ---------- */
+const SAVE_KEY = "schmelzpunkt-v1";
+function defaultState() { return { name: "", avatar: 0, stars: {}, best: {}, hint: 2, heal: 1, noTimer: false, unlockAll: false, introSeen: false, certDay: 0, music: true, sfx: true, timer: true, started: false }; }
+let S = defaultState();
+function load() { try { const j = localStorage.getItem(SAVE_KEY); if (j) S = Object.assign(defaultState(), JSON.parse(j)); } catch (e) { } }
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } }
+const totalPoints = () => ORDER.reduce((a, id) => a + (S.best[id] || 0), 0);
+const totalStars = () => ORDER.reduce((a, id) => a + (S.stars[id] || 0), 0);
+function rankName(st) { let r = RANKS[0][1]; for (const [t, n] of RANKS) if (st >= t) r = n; return r; }
+function isUnlocked(id) { const i = ORDER.indexOf(id); return i === 0 || S.unlockAll || (S.stars[ORDER[i - 1]] || 0) > 0; }
+function dayNum(d) { d = d || new Date(); return Math.max(0, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(2026, 0, 1)) / 864e5)); }
+function dayStr(n) { const d = new Date(Date.UTC(2026, 0, 1) + n * 864e5); return d.getUTCDate() + ". " + ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"][d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+
+/* ---------- Speichercode & Prüfcode ---------- */
+const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+function b32enc(v, len) { let s = ""; for (let i = 0; i < len; i++) { s = B32[Number(v & 31n)] + s; v >>= 5n; } return s; }
+function b32dec(str) { let v = 0n; for (const ch of str) { const i = B32.indexOf(ch); if (i < 0) return null; v = (v << 5n) | BigInt(i); } return v; }
+function normCode(s) { return String(s).toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/U/g, "V").replace(/[^0-9A-Z]/g, ""); }
+function fnv(str) { let h = 0x811c9dc5; for (const ch of str) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+const group4 = (s) => s.match(/.{1,4}/g).join("-");
+function makeSaveCode() {
+  let v = 0n;
+  const push = (val, bits) => { const max = (1 << bits) - 1; v = (v << BigInt(bits)) | BigInt(Math.max(0, Math.min(Math.round(val), max))); };
+  ORDER.forEach((id) => push(S.stars[id] || 0, 2));
+  push(totalPoints(), 18); push(S.hint, 4); push(S.heal, 4); push(S.avatar, 3);
+  push(S.noTimer ? 1 : 0, 1); push(S.unlockAll ? 1 : 0, 1); push(S.introSeen ? 1 : 0, 1); push(S.certDay, 12);
+  const p = b32enc(v, 18);
+  return group4(p + b32enc(BigInt(fnv("SP" + p) % 1024), 2));
+}
+function readSaveCode(code) {
+  const c = normCode(code);
+  if (c.length !== 20) return null;
+  const p = c.slice(0, 18);
+  if (b32enc(BigInt(fnv("SP" + p) % 1024), 2) !== c.slice(18)) return null;
+  let v = b32dec(p); if (v === null) return null;
+  const pop = (bits) => { const r = Number(v & ((1n << BigInt(bits)) - 1n)); v >>= BigInt(bits); return r; };
+  const o = {};
+  o.certDay = pop(12); o.introSeen = !!pop(1); o.unlockAll = !!pop(1); o.noTimer = !!pop(1);
+  o.avatar = pop(3); o.heal = pop(4); o.hint = pop(4); o.points = pop(18);
+  o.stars = {}; [...ORDER].reverse().forEach((id) => { const st = pop(2); if (st) o.stars[id] = st; });
+  return o;
+}
+function applySaveCode(o) {
+  S.stars = o.stars; S.hint = o.hint; S.heal = o.heal; S.avatar = Math.min(o.avatar, AVATARE.length - 1);
+  S.noTimer = o.noTimer; S.unlockAll = o.unlockAll; S.introSeen = o.introSeen; S.certDay = o.certDay; S.started = true;
+  const sum = Object.values(o.stars).reduce((a, b) => a + b, 0);
+  S.best = {};
+  for (const id in o.stars) S.best[id] = sum ? Math.round(o.points * o.stars[id] / sum) : 0;
+  save();
+}
+const normName = (n) => String(n || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+function certCode(name, pts, day, nt) {
+  const v = (BigInt(Math.min(pts, 262143)) << 13n) | (BigInt(day & 4095) << 1n) | BigInt(nt ? 1 : 0);
+  const p = b32enc(v, 7);
+  const h = fnv(normName(name) + "|" + p + "|" + ZERTIFIKAT_GEHEIMNIS) & 0xFFFFF;
+  return p.slice(0, 4) + "-" + p.slice(4) + "-" + b32enc(BigInt(h), 4);
+}
+function checkCert(name, code) {
+  const c = normCode(code);
+  if (c.length !== 11) return null;
+  const p = c.slice(0, 7);
+  const h = fnv(normName(name) + "|" + p + "|" + ZERTIFIKAT_GEHEIMNIS) & 0xFFFFF;
+  if (b32enc(BigInt(h), 4) !== c.slice(7)) return { ok: false };
+  const v = b32dec(p);
+  return { ok: true, pts: Number(v >> 13n), day: Number((v >> 1n) & 4095n), nt: Number(v & 1n) === 1 };
+}
+
+/* ---------- UI-Helfer ---------- */
+function hearts(n, max) { let h = ""; for (let i = 0; i < max; i++) h += spriteSVG(i < n ? "herz" : "herzleer", 3, null, "icon"); return h; }
+function starsHTML(n, px) { let h = ""; for (let i = 0; i < 3; i++) h += spriteSVG(i < n ? "stern" : "sternleer", px || 3, null, "icon"); return h; }
+function colorSentence(str) { return esc(str).replace(/,/g, '<b class="c-ok">,</b>'); }
+function ruleCard(code) {
+  const r = RULES[code];
+  return `<div class="card rule"><h3>${esc(r.name)}</h3><p>${r.text}</p>
+    ${r.merke ? `<div class="merke"><b>Merke:</b> ${r.merke}</div>` : ""}
+    <div class="bsp">${r.bsp.map((b) => `<div>${colorSentence(b)}</div>`).join("")}</div>
+    ${r.achtung ? `<div class="achtung"><b>Achtung:</b> ${r.achtung}</div>` : ""}</div>`;
+}
+function falleCard(id) {
+  const f = FALLEN[id];
+  return `<div class="card rule falle"><h3>${esc(f.title)}</h3><p>Hier lauern die typischen Fehler. Oft ist in einem Satz <b>gar kein</b> Beistrich nötig – oder einer zu viel gesetzt.</p><ul>${f.items.map((i) => `<li>${i}</li>`).join("")}</ul></div>`;
+}
+function modal(html, cls) {
+  closeModal();
+  const d = document.createElement("div");
+  d.className = "modal-bg"; d.id = "modal";
+  d.innerHTML = `<div class="modal ${cls || ""}" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click", (e) => { if (e.target === d) closeModal(); });
+  const f = d.querySelector("input,button"); if (f) setTimeout(() => f.focus(), 30);
+  return d;
+}
+function closeModal() { const m = document.getElementById("modal"); if (m) m.remove(); }
+function ask(text, yes, no) {
+  return new Promise((res) => {
+    const d = modal(`<p class="ask">${text}</p><div class="row"><button class="btn" id="askY">${yes || "Ja"}</button><button class="btn ghost" id="askN">${no || "Abbrechen"}</button></div>`);
+    d.querySelector("#askY").onclick = () => { closeModal(); res(true); };
+    d.querySelector("#askN").onclick = () => { closeModal(); res(false); };
+  });
+}
+function toast(text) {
+  const t = document.createElement("div"); t.className = "toast"; t.innerHTML = text;
+  document.body.appendChild(t); setTimeout(() => t.classList.add("out"), 1800); setTimeout(() => t.remove(), 2400);
+}
+function setScreen(html, cls) {
+  closeModal(); stopTimer();
+  const a = app(); a.className = "screen " + (cls || ""); a.innerHTML = html; window.scrollTo(0, 0);
+}
+function bindClicks(root) {
+  (root || app()).querySelectorAll("[data-act]").forEach((el) => {
+    el.addEventListener("click", (e) => { SND.init(); SND.play("click"); ACTIONS[el.dataset.act](el.dataset.arg, el, e); });
+  });
+}
+
+/* ---------- Bildschirme ---------- */
+function screenTitle() {
+  SND.music("map");
+  const has = S.started;
+  setScreen(`
+    <div class="title-wrap">
+      <div class="title-monsters">${spriteSVG("slime", 5, null, "bob")}${spriteSVG("ghost", 5, null, "bob d1")}${spriteSVG("bat", 5, null, "bob d2")}</div>
+      <div class="logo">${pixelText("SCHMELZPUNKT", 9, "#ffcf3f", "#b8461f")}<div class="drips"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="subtitle">${pixelText("Der Fünfzehnte schlägt zurück", 3, "#ffffff", "#3a2a5a")}</div>
+      <p class="tag">Ein Beistrich-Abenteuer quer durch Rudolfsheim-Fünfhaus.<br>Hol die gestohlenen Beistriche zurück und besiege die Beistrichmonster!</p>
+      <div class="menu">
+        ${has ? `<button class="btn big" data-act="continue">▶ Weiterspielen</button>` : ""}
+        <button class="btn ${has ? "ghost" : "big"}" data-act="newgame">${has ? "Neues Spiel" : "▶ Neues Spiel"}</button>
+        <button class="btn ghost" data-act="loadcode">Speichercode eingeben</button>
+      </div>
+      <div class="title-foot"><button class="linkbtn" data-act="settings">Einstellungen</button> · <button class="linkbtn" data-act="about">Über das Spiel</button></div>
+    </div>`, "title");
+  bindClicks();
+}
+
+function screenCreate() {
+  let sel = S.avatar || 0;
+  setScreen(`
+    <div class="panel narrow">
+      <h2>${pixelText("Wer bist du?", 4, "#ffcf3f", "#5a2a1a")}</h2>
+      <label class="lbl" for="nm">Dein Name <small>(nur für dein Zertifikat – bleibt auf diesem Gerät)</small></label>
+      <input id="nm" class="inp" maxlength="40" value="${esc(S.name)}" placeholder="z. B. Alex" autocomplete="off">
+      <div class="lbl">Wähle deine Spielfigur:</div>
+      <div class="avatars">${AVATARE.map((a, i) => `<button class="av ${i === sel ? "sel" : ""}" data-i="${i}" aria-label="${esc(a.name)}">${avatarSVG(i, 5)}<span>${esc(a.name)}</span></button>`).join("")}</div>
+      <button class="btn big" id="go">Los geht's!</button>
+    </div>`, "create");
+  app().querySelectorAll(".av").forEach((b) => b.onclick = () => {
+    SND.init(); SND.play("toggle"); sel = +b.dataset.i;
+    app().querySelectorAll(".av").forEach((x) => x.classList.toggle("sel", x === b));
+  });
+  document.getElementById("go").onclick = () => {
+    SND.init(); SND.play("click");
+    S.name = document.getElementById("nm").value.trim().slice(0, 40); S.avatar = sel; S.started = true; save();
+    if (!S.introSeen) screenStory(STORY_INTRO, () => { S.introSeen = true; save(); screenMap(); }, "Die Geschichte beginnt");
+    else screenMap();
+  };
+}
+
+function screenStory(lines, done, title) {
+  let i = 0;
+  const show = () => {
+    const [who, text] = lines[i];
+    const m = who ? mentorById(who) : null;
+    setScreen(`
+      <div class="story">
+        <div class="story-title">${pixelText(title || "", 3, "#ffcf3f", "#5a2a1a")}</div>
+        <div class="story-stage">${m ? spriteSVG(m.sp, 9, null, "bob") : `<div class="narr">${spriteSVG("beistrich", 10, null, "bob")}</div>`}</div>
+        <div class="bubble big">${m ? `<b>${esc(m.name)}:</b> ` : ""}${esc(text)}</div>
+        <div class="row"><button class="btn" id="nx">${i < lines.length - 1 ? "Weiter ▶" : "Los! ▶"}</button>${i < lines.length - 1 ? `<button class="btn ghost" id="sk">Überspringen</button>` : ""}</div>
+        <div class="dots">${lines.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
+      </div>`, "storybg");
+    document.getElementById("nx").onclick = () => { SND.init(); SND.play("click"); i++; if (i >= lines.length) done(); else show(); };
+    const sk = document.getElementById("sk"); if (sk) sk.onclick = () => { SND.play("click"); done(); };
+  };
+  show();
+}
+
+function nodeHTML(id, label, kind) {
+  const un = isUnlocked(id), st = S.stars[id] || 0;
+  const icon = kind === "boss" ? spriteSVG("totenkopf", 3) : kind === "end" ? spriteSVG("stern", 3) : `<span class="num">${label}</span>`;
+  return `<button class="node ${kind} ${un ? "" : "locked"} ${st ? "done" : ""}" ${un ? `data-act="open" data-arg="${id}"` : "disabled"} aria-label="${esc(kind === "boss" ? BOSSES[id].name : kind === "end" ? "Endkampf" : "Level " + label + ": " + LEVELS[id].t)}${un ? "" : " (gesperrt)"}">
+    <div class="node-ic">${un ? icon : spriteSVG("schloss", 3)}</div>
+    <div class="node-t">${esc(kind === "boss" ? "Boss" : kind === "end" ? "Endkampf" : LEVELS[id].t)}</div>
+    <div class="node-s">${un ? starsHTML(st, 2) : ""}</div></button>`;
+}
+function screenMap() {
+  SND.music("map");
+  const st = totalStars();
+  const worldsHTML = WORLDS.map((w) => `
+    <section class="world w${w.n} ${isUnlocked(w.levels[0]) ? "" : "dim"}">
+      <div class="world-h"><span class="wnum">Welt ${w.n}</span><h2>${esc(w.name)}</h2></div>
+      <p class="world-i">${esc(w.intro)}</p>
+      <div class="nodes">${w.levels.map((id) => nodeHTML(id, id, "lvl")).join('<span class="path"></span>')}<span class="path"></span>${nodeHTML(w.boss, "", "boss")}</div>
+    </section>`).join("");
+  setScreen(`
+    <header class="maphead">
+      <div class="me">${avatarSVG(S.avatar, 4)}<div><div class="me-n">${esc(S.name || "Namenlose Heldin / namenloser Held")}</div><div class="me-r">${esc(rankName(st))}</div></div></div>
+      <div class="stats"><span title="Sterne">${spriteSVG("stern", 3, null, "icon")} ${st}/${MAXSTARS}</span><span title="Punkte">★ ${totalPoints().toLocaleString("de-AT")} P.</span>
+        <span title="Hinweis-Tränke">${spriteSVG("trank", 3, null, "icon")} ${S.hint}</span><span title="Heiltränke">${spriteSVG("heiltrank", 3, null, "icon")} ${S.heal}</span></div>
+      <div class="mapbtns"><button class="btn small" data-act="rulebook">📖 Regelbuch</button><button class="btn small" data-act="savecode">💾 Speichercode</button><button class="btn small ghost" data-act="settings">⚙</button></div>
+    </header>
+    ${S.unlockAll ? `<div class="notice">Lehrer-Freischaltung aktiv: Alle Welten sind offen.</div>` : ""}
+    <div class="mapgrid">${worldsHTML}
+      <section class="world wE ${isUnlocked("E") ? "" : "dim"}">
+        <div class="world-h"><span class="wnum">Finale</span><h2>Die Turmspitze des Stephansdoms</h2></div>
+        <p class="world-i">Über den Dächern Wiens warten die drei Anführer der Beistrichmonster. Sie haben sich verbündet – jetzt gilt's!</p>
+        <div class="nodes">${nodeHTML("E", "", "end")}${S.certDay ? `<button class="btn" data-act="cert">📜 Zertifikat ansehen</button>` : ""}</div>
+      </section>
+    </div>`, "map");
+  bindClicks();
+}
+
+function screenLevelIntro(id) {
+  const L = LEVELS[id], m = pick(MENTORS);
+  const cards = L.falle ? falleCard(id) : (L.rules || [L.r]).map(ruleCard).join("");
+  setScreen(`
+    <div class="panel intro w${L.w}">
+      <div class="crumb">Welt ${L.w} · Level ${id}</div>
+      <h2>${esc(L.t)}</h2>
+      <div class="mentor-row">${spriteSVG(m.sp, 6, null, "bob")}<div class="bubble"><b>${esc(m.name)}:</b> ${esc(pick(m.intro))}</div></div>
+      ${cards}
+      <div class="enemy-preview">${spriteSVG(L.sp, 5, Object.assign({}, MPAL[L.w][L.sp], L.pal || {}), "bob")}<div><b>Gegner:</b> ${esc(L.mon)}<br><small>10 Treffer besiegen das Monster. Du hast 5 Herzen.</small></div></div>
+      <div class="row"><button class="btn big" id="go">⚔ Kampf beginnen</button><button class="btn ghost" data-act="map">Zur Karte</button></div>
+    </div>`, "intro-bg w" + L.w);
+  bindClicks();
+  document.getElementById("go").onclick = () => { SND.init(); startRun(id, m.id); };
+}
+
+function timerInfoHTML() {
+  return `<div class="timerbox">
+    <div><b>Zeitlimit:</b> ${S.timer ? "AN – du hast großzügig Zeit pro Satz." : "AUS – du kannst dir so viel Zeit nehmen, wie du brauchst."}</div>
+    <label class="switch"><input type="checkbox" id="tmr" ${S.timer ? "" : "checked"}> Ich brauche mehr Zeit (Zeitlimit aus)</label>
+    <small>Hinweis: Wird ein Bosskampf ohne Zeitlimit gespielt, steht das auf dem Zertifikat.</small></div>`;
+}
+function bindTimerBox(rerender) {
+  const t = document.getElementById("tmr");
+  if (t) t.onchange = () => { S.timer = !t.checked; save(); SND.play("toggle"); rerender(); };
+}
+function screenBossIntro(id) {
+  const B = BOSSES[id], W = WORLDS[B.w - 1];
+  SND.music("boss"); SND.play("roar");
+  setScreen(`
+    <div class="panel intro bossintro w${B.w}">
+      <div class="crumb">Welt ${B.w} · Bosskampf</div>
+      <h2>${pixelText(B.name, 3, "#ff6b5a", "#2a0a10")}</h2>
+      <div class="boss-stage">${spriteSVG(B.sp, 10, null, "bob")}</div>
+      <div class="bubble taunt">${esc(B.taunt)}</div>
+      <p>Im Bosskampf kommen <b>alle Regeln und Fallen aus „${esc(W.name)}“</b> vor. Der Boss hat 12 Lebenspunkte – drei richtige Antworten in Folge sind ein <b>kritischer Treffer</b>!</p>
+      ${timerInfoHTML()}
+      <div class="row"><button class="btn big danger" id="go">⚔ Kampf beginnen</button><button class="btn ghost" data-act="map">Zur Karte</button></div>
+    </div>`, "intro-bg w" + B.w);
+  bindClicks(); bindTimerBox(() => screenBossIntro(id));
+  document.getElementById("go").onclick = () => { SND.init(); startRun(id, pick(MENTORS).id); };
+}
+function screenEndIntro() {
+  SND.music("end"); SND.play("roar");
+  setScreen(`
+    <div class="panel intro bossintro wE">
+      <div class="crumb">Finale · Turmspitze des Stephansdoms</div>
+      <h2>${pixelText("Der Endkampf", 4, "#ff6b5a", "#2a0a10")}</h2>
+      <div class="trio">${ENDBOSSES.map((b) => `<div>${spriteSVG(b.sp, 6, null, "bob")}<b>${esc(b.name)}</b><small>${esc(b.taunt)}</small></div>`).join("")}</div>
+      <p>Die drei Anführer haben sich verbündet. Du kämpfst gegen sie nacheinander – in <b>zufälliger Reihenfolge</b>, in drei Phasen. Alle Regeln des Spiels kommen vor, dazu besonders knifflige Sätze auf Matura-Niveau. Nach jeder Phase bekommst du ein Herz zurück.</p>
+      ${timerInfoHTML()}
+      <div class="row"><button class="btn big danger" id="go">⚔ Endkampf beginnen</button><button class="btn ghost" data-act="map">Zur Karte</button></div>
+    </div>`, "intro-bg wE");
+  bindClicks(); bindTimerBox(screenEndIntro);
+  document.getElementById("go").onclick = () => { SND.init(); startRun("E", pick(MENTORS).id); };
+}
+
+/* ---------- Kampf ---------- */
+let R = null, TIMER = null;
+function stopTimer() { if (TIMER) clearInterval(TIMER); TIMER = null; }
+function learnedRules(idx) {
+  const set = new Set();
+  for (let i = 0; i <= idx && i < ORDER.length; i++) { const L = LEVELS[ORDER[i]]; if (L && !L.falle) (L.rules || [L.r]).forEach((r) => set.add(r)); }
+  return [...set];
+}
+function startRun(id, mentorId) {
+  const isBoss = !!BOSSES[id], isEnd = id === "E";
+  let pool;
+  if (isBoss) pool = WORLDS[BOSSES[id].w - 1].levels.flatMap((l) => POOLS[l]);
+  else if (isEnd) pool = Object.keys(LEVELS).flatMap((l) => POOLS[l]);
+  else pool = POOLS[id].slice();
+  R = {
+    id, type: isEnd ? "end" : isBoss ? "boss" : "level", mentor: mentorById(mentorId),
+    pool, queue: [], special: isEnd ? shuffle(POOLS.E) : [], used: new Set(),
+    hearts: isEnd ? 6 : 5, maxHearts: isEnd ? 6 : 5, combo: 0, maxCombo: 0, errors: 0, points: 0, correct: 0, asked: 0,
+    phase: 0, order: isEnd ? shuffle([0, 1, 2]) : null, fcount: { a: 0, b: 0, c: 0 },
+    learned: learnedRules(Math.max(0, ORDER.indexOf(id))),
+    timed: (isBoss || isEnd) && S.timer,
+  };
+  if ((isBoss || isEnd) && !S.timer) { S.noTimer = true; save(); }
+  setEnemy();
+  SND.music(isEnd ? "end" : isBoss ? "boss" : "level", true);
+  renderBattle();
+  nextQuestion();
+}
+function setEnemy() {
+  if (R.type === "level") { const L = LEVELS[R.id]; R.enemy = { name: L.mon, sp: L.sp, pal: Object.assign({}, MPAL[L.w][L.sp], L.pal || {}), px: 7 }; R.hp = R.maxHp = 10; R.world = L.w; }
+  else if (R.type === "boss") { const B = BOSSES[R.id]; R.enemy = { name: B.name, sp: B.sp, px: 7, taunt: B.taunt }; R.hp = R.maxHp = 12; R.world = B.w; }
+  else { const B = ENDBOSSES[R.order[R.phase]]; R.enemy = { name: B.name, sp: B.sp, px: 7, taunt: B.taunt }; R.hp = R.maxHp = 8; R.world = "E"; }
+}
+function drawFrom() {
+  if (R.type === "end" && Math.random() < 0.5) {
+    if (!R.special.length) R.special = shuffle(POOLS.E);
+    return R.special.pop();
+  }
+  if (!R.queue.length) { R.queue = shuffle(R.pool); if (R.last && R.queue.length > 1 && R.queue[R.queue.length - 1] === R.last) R.queue.unshift(R.queue.pop()); }
+  return R.queue.pop();
+}
+function chooseFormat(s) {
+  const L = LEVELS[s.lid];
+  const opts = ["a"];
+  if (Object.keys(s.traps).length) opts.push("b");
+  if (Object.keys(s.commas).length && !(R.type === "level" && L && L.falle)) opts.push("c");
+  const min = Math.min(...opts.map((f) => R.fcount[f]));
+  const best = opts.filter((f) => R.fcount[f] <= min + 1);
+  const f = pick(best);
+  R.fcount[f]++;
+  return f;
+}
+function buildQuestion() {
+  const s = drawFrom(); R.last = s;
+  const q = { s, f: chooseFormat(s), sel: new Set(), removed: new Set(), hint: false, done: false, locked: new Set() };
+  if (q.f === "b") {
+    const tr = shuffle(Object.keys(s.traps).map(Number));
+    q.shown = new Set(tr.slice(0, Math.min(tr.length, Math.random() < 0.35 && tr.length > 1 ? 2 : 1)));
+  }
+  if (q.f === "c") {
+    const gaps = Object.keys(s.commas).map(Number);
+    q.cGap = pick(gaps);
+    const correct = s.commas[q.cGap];
+    const excl = new Set([correct, ...(CONFUSE[correct] || [])]);
+    let cand = shuffle(R.learned.filter((r) => !excl.has(r)));
+    if (cand.length < 3) cand = cand.concat(shuffle(Object.keys(RULES).filter((r) => !excl.has(r) && !cand.includes(r))));
+    q.options = shuffle([correct, ...cand.slice(0, 3)]);
+    q.correct = correct;
+  }
+  return q;
+}
+function timeFor(s) { return Math.max(40, Math.min(75, Math.round(30 + s.tokens.length * 1.6))); }
+
+function renderBattle() {
+  const isB = R.type !== "level";
+  const title = R.type === "level" ? `Level ${R.id} · ${LEVELS[R.id].t}` : R.type === "boss" ? `Bosskampf · Welt ${BOSSES[R.id].w}` : `Endkampf · Phase ${R.phase + 1}/3`;
+  setScreen(`
+    <div class="battle wb${R.world}">
+      <div class="hud">
+        <button class="btn small ghost" id="quit" aria-label="Kampf verlassen">✕</button>
+        <div class="hud-t">${esc(title)}</div>
+        <div class="hud-h" id="hearts" aria-label="Herzen">${hearts(R.hearts, R.maxHearts)}</div>
+        <div class="hud-p" id="pts">${R.points} P.</div>
+      </div>
+      ${R.timed ? `<div class="tbar"><i id="tfill"></i><span id="tnum"></span></div>` : ""}
+      <div class="arena" id="arena">
+        <div class="fighter me-f" id="mef">${avatarSVG(S.avatar, 6)}<div class="fname">${esc(S.name || "Du")}</div></div>
+        <div class="combo" id="combo"></div>
+        <div class="fighter foe ${isB ? "big" : ""}" id="foe">
+          <div class="hpbar"><i id="hpfill" style="width:${100 * R.hp / R.maxHp}%"></i><span id="hptxt">${R.hp}/${R.maxHp}</span></div>
+          <div class="foe-sp" id="foesp">${spriteSVG(R.enemy.sp, isB ? 8 : R.enemy.px, R.enemy.pal, "bob")}</div>
+          <div class="fname">${esc(R.enemy.name)}</div>
+        </div>
+      </div>
+      <div class="mentor-mini">${spriteSVG(R.mentor.sp, 3)}<div class="bubble small" id="mtalk">${R.enemy.taunt ? `<b>${esc(R.enemy.name)}:</b> ${esc(R.enemy.taunt)}` : `<b>${esc(R.mentor.name)}:</b> Du schaffst das!`}</div></div>
+      <div class="task" id="task"></div>
+    </div>`, "battle-screen");
+  document.getElementById("quit").onclick = async () => {
+    SND.play("click");
+    if (await ask("Willst du den Kampf wirklich verlassen? Der Fortschritt in diesem Kampf geht verloren.", "Verlassen", "Weiterkämpfen")) screenMap();
+  };
+}
+function updateHUD() {
+  const h = document.getElementById("hearts"); if (h) h.innerHTML = hearts(R.hearts, R.maxHearts);
+  const p = document.getElementById("pts"); if (p) p.textContent = R.points + " P.";
+  const f = document.getElementById("hpfill"); if (f) f.style.width = (100 * R.hp / R.maxHp) + "%";
+  const t = document.getElementById("hptxt"); if (t) t.textContent = R.hp + "/" + R.maxHp;
+  const c = document.getElementById("combo"); if (c) c.innerHTML = R.combo >= 2 ? `<span>${R.combo}er-Combo!</span>` : "";
+}
+function mentorSay(text) { const m = document.getElementById("mtalk"); if (m) m.innerHTML = `<b>${esc(R.mentor.name)}:</b> ${esc(text)}`; }
+
+function nextQuestion() {
+  R.q = buildQuestion(); R.asked++;
+  renderTask();
+  if (R.timed) startTimer(timeFor(R.q.s));
+}
+function startTimer(sec) {
+  stopTimer();
+  R.tLeft = sec; R.tMax = sec;
+  const upd = () => {
+    const f = document.getElementById("tfill"), n = document.getElementById("tnum");
+    if (f) { f.style.width = (100 * R.tLeft / R.tMax) + "%"; f.classList.toggle("low", R.tLeft <= 10); }
+    if (n) n.textContent = R.tLeft + " s";
+  };
+  upd();
+  TIMER = setInterval(() => {
+    if (!R || !R.q || R.q.done) { stopTimer(); return; }
+    R.tLeft--; upd();
+    if (R.tLeft <= 10 && R.tLeft > 0) SND.play("tick");
+    if (R.tLeft <= 0) { stopTimer(); resolve(false, "Zeit abgelaufen!"); }
+  }, 1000);
+}
+const INSTR = {
+  a: "Setze alle fehlenden Beistriche. Tippe dazu auf die Lücken zwischen den Wörtern.",
+  b: "In diesem Satz steht mindestens ein Beistrich zu viel. Tippe die falschen Beistriche an, um sie zu entfernen.",
+  c: "Welche Regel verlangt den markierten Beistrich?",
+};
+function renderTask() {
+  const q = R.q, s = q.s;
+  const falleHint = (q.f === "a" && (R.type !== "level" || LEVELS[R.id].falle)) ? " <small>(Manchmal fehlt auch gar keiner!)</small>" : "";
+  let sent = "";
+  if (q.f === "a") {
+    s.tokens.forEach((t, i) => {
+      const last = i === s.tokens.length - 1;
+      sent += `<span class="unit"><span class="w">${esc(t)}</span>${last ? "" : `<button class="gap ${q.sel.has(i) ? "on" : ""} ${q.locked.has(i) ? "lock" : ""}" data-g="${i}" aria-label="Lücke nach „${esc(t)}“" aria-pressed="${q.sel.has(i)}"></button>`}</span>`;
+    });
+  } else if (q.f === "b") {
+    s.tokens.forEach((t, i) => {
+      const has = s.commas[i] != null || q.shown.has(i);
+      sent += `<span class="unit"><span class="w">${esc(t)}</span>${has ? `<button class="cm ${q.removed.has(i) ? "off" : ""}" data-g="${i}" aria-label="Beistrich nach „${esc(t)}“" aria-pressed="${q.removed.has(i)}">,</button>` : ""}</span> `;
+    });
+  } else {
+    s.tokens.forEach((t, i) => {
+      const has = s.commas[i] != null;
+      sent += `<span class="unit"><span class="w">${esc(t)}</span>${has ? `<span class="cmx ${i === q.cGap ? "hl" : ""}">,</span>` : ""}</span> `;
+    });
+  }
+  const hintBtn = `<button class="btn small item" id="hintb" ${S.hint > 0 && !q.hint ? "" : "disabled"}>${spriteSVG("trank", 3, null, "icon")} Hinweis-Trank (${S.hint})</button>`;
+  const healBtn = `<button class="btn small item" id="healb" ${S.heal > 0 && R.hearts < R.maxHearts ? "" : "disabled"}>${spriteSVG("heiltrank", 3, null, "icon")} Heiltrank (${S.heal})</button>`;
+  document.getElementById("task").innerHTML = `
+    <div class="instr fmt-${q.f}">${INSTR[q.f]}${falleHint}</div>
+    <div class="sentence f-${q.f}" id="sent">${sent}</div>
+    ${q.f === "c" ? `<div class="opts">${q.options.map((o) => `<button class="btn opt" data-r="${o}">${esc(RULES[o].name)}</button>`).join("")}</div>` : ""}
+    <div class="actions">${q.f !== "c" ? `<button class="btn big" id="check">✔ Prüfen</button>` : ""}<div class="items">${hintBtn}${healBtn}</div></div>
+    <div class="feedback" id="fb"></div>`;
+  const root = document.getElementById("task");
+  root.querySelectorAll(".gap").forEach((g) => g.onclick = () => {
+    if (q.done) return; const i = +g.dataset.g; if (q.locked.has(i)) return;
+    SND.init(); SND.play("toggle");
+    if (q.sel.has(i)) q.sel.delete(i); else q.sel.add(i);
+    g.classList.toggle("on", q.sel.has(i)); g.setAttribute("aria-pressed", q.sel.has(i));
+  });
+  root.querySelectorAll(".cm").forEach((g) => g.onclick = () => {
+    if (q.done) return; const i = +g.dataset.g; if (q.locked.has(i)) return;
+    SND.init(); SND.play("toggle");
+    if (q.removed.has(i)) q.removed.delete(i); else q.removed.add(i);
+    g.classList.toggle("off", q.removed.has(i)); g.setAttribute("aria-pressed", q.removed.has(i));
+  });
+  root.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+    if (q.done) return; SND.init(); q.choice = b.dataset.r; resolve(q.choice === q.correct);
+  });
+  const ch = document.getElementById("check");
+  if (ch) ch.onclick = () => { if (q.done) return; SND.init(); resolve(evaluate(q)); };
+  document.getElementById("hintb").onclick = useHint;
+  document.getElementById("healb").onclick = useHeal;
+}
+function evaluate(q) {
+  const s = q.s;
+  if (q.f === "a") {
+    const sol = Object.keys(s.commas).map(Number);
+    return sol.length === q.sel.size && sol.every((g) => q.sel.has(g));
+  }
+  if (q.f === "b") return q.removed.size === q.shown.size && [...q.shown].every((g) => q.removed.has(g));
+  return q.choice === q.correct;
+}
+function useHint() {
+  const q = R.q; if (q.done || q.hint || S.hint <= 0) return;
+  const s = q.s;
+  if (q.f === "a") {
+    const miss = Object.keys(s.commas).map(Number).filter((g) => !q.sel.has(g));
+    const wrong = [...q.sel].filter((g) => s.commas[g] == null);
+    if (wrong.length) { const g = wrong[0]; q.sel.delete(g); toast("Der Trank entfernt einen falschen Beistrich."); }
+    else if (miss.length) { const g = pick(miss); q.sel.add(g); q.locked.add(g); toast("Der Trank setzt einen richtigen Beistrich für dich."); }
+    else { toast(Object.keys(s.commas).length ? "Der Trank flüstert: Alles schon richtig – prüf ruhig!" : "Der Trank flüstert: In diesem Satz fehlt gar kein Beistrich!"); }
+  } else if (q.f === "b") {
+    const left = [...q.shown].filter((g) => !q.removed.has(g));
+    const bad = [...q.removed].filter((g) => !q.shown.has(g));
+    if (bad.length) { q.removed.delete(bad[0]); toast("Der Trank stellt einen richtigen Beistrich wieder her."); }
+    else if (left.length) { const g = pick(left); q.removed.add(g); q.locked.add(g); toast("Der Trank entfernt einen falschen Beistrich."); }
+    else toast("Der Trank flüstert: Alles schon richtig – prüf ruhig!");
+  } else {
+    const wrong = shuffle(q.options.filter((o) => o !== q.correct)).slice(0, 2);
+    q.options = q.options.filter((o) => !wrong.includes(o));
+    toast("Der Trank lässt zwei falsche Antworten verschwinden.");
+  }
+  q.hint = true; S.hint--; save(); SND.play("potion");
+  const keepTimer = R.tLeft; renderTask(); R.tLeft = keepTimer;
+}
+function useHeal() {
+  if (S.heal <= 0 || R.hearts >= R.maxHearts || R.q.done) return;
+  S.heal--; R.hearts++; save(); SND.play("potion"); toast("+1 Herz!");
+  updateHUD();
+  const b = document.getElementById("healb"); if (b) { b.disabled = S.heal <= 0 || R.hearts >= R.maxHearts; b.innerHTML = `${spriteSVG("heiltrank", 3, null, "icon")} Heiltrank (${S.heal})`; }
+}
+
+function solutionHTML(q) {
+  const s = q.s; let h = "";
+  s.tokens.forEach((t, i) => {
+    let mark = "";
+    const sol = s.commas[i] != null;
+    if (q.f === "a") {
+      const sel = q.sel.has(i);
+      if (sol && sel) mark = `<b class="c-ok">,</b>`;
+      else if (sol) mark = `<b class="c-miss" title="fehlt">,</b>`;
+      else if (sel) mark = `<b class="c-bad" title="falsch">,</b>`;
+    } else if (q.f === "b") {
+      const shown = q.shown.has(i), rem = q.removed.has(i);
+      if (sol && !rem) mark = `<b class="c-ok">,</b>`;
+      else if (sol && rem) mark = `<b class="c-miss" title="war richtig">,</b>`;
+      else if (shown && rem) mark = `<b class="c-gone">,</b>`;
+      else if (shown) mark = `<b class="c-bad" title="falsch">,</b>`;
+    } else {
+      if (sol) mark = `<b class="${i === q.cGap ? "c-hl" : "c-ok"}">,</b>`;
+    }
+    h += `<span class="unit"><span class="w">${esc(t)}</span>${mark}</span> `;
+  });
+  return h;
+}
+function explanations(q, ok) {
+  const s = q.s, out = new Map();
+  const addRule = (r) => out.set("r" + r, `<b>${esc(RULES[r].name)}:</b> ${RULES[r].kurz}`);
+  const addTrap = (c) => out.set("t" + c, `<b>Kein Beistrich:</b> ${TRAPINFO[c] || TRAPINFO.X}`);
+  if (q.f === "a") {
+    Object.keys(s.commas).map(Number).forEach((g) => { if (!q.sel.has(g)) addRule(s.commas[g]); });
+    [...q.sel].forEach((g) => { if (s.commas[g] == null) addTrap(s.traps[g] || "X"); });
+    if (ok && !out.size) {
+      const rs = [...new Set(Object.values(s.commas))];
+      rs.slice(0, 2).forEach(addRule);
+      if (!rs.length) out.set("n", "<b>Richtig erkannt:</b> In diesem Satz steht kein einziger Beistrich.");
+    }
+  } else if (q.f === "b") {
+    Object.keys(s.commas).map(Number).forEach((g) => { if (q.removed.has(g)) addRule(s.commas[g]); });
+    [...q.shown].forEach((g) => { if (!ok || true) addTrap(s.traps[g] || "X"); });
+  } else {
+    addRule(q.correct);
+    if (!ok && q.choice) out.set("c", `Du hast „${esc(RULES[q.choice].name)}“ gewählt.`);
+  }
+  return [...out.values()];
+}
+function floatText(text, cls) {
+  const a = document.getElementById("arena"); if (!a) return;
+  const d = document.createElement("div"); d.className = "float " + (cls || ""); d.textContent = text;
+  a.appendChild(d); setTimeout(() => d.remove(), 1300);
+}
+function anim(el, cls) { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+function resolve(ok, reason) {
+  const q = R.q; if (q.done) return;
+  q.done = true; stopTimer();
+  let dmg = 0, gain = 0, crit = false, reward = "";
+  if (ok) {
+    dmg = 1;
+    if (R.type !== "level" && (R.combo + 1) % 3 === 0) { dmg = 2; crit = true; }
+    gain = (100 + Math.min(100, 20 * R.combo)) * (R.type === "boss" ? 1.5 : R.type === "end" ? 2 : 1) * (q.hint ? 0.5 : 1);
+    gain = Math.round(gain);
+    R.combo++; R.maxCombo = Math.max(R.maxCombo, R.combo); R.correct++; R.points += gain;
+    R.hp = Math.max(0, R.hp - dmg);
+    if (R.combo % 5 === 0 && S.hint < 9) { S.hint++; save(); reward = `<div class="reward">${spriteSVG("trank", 3, null, "icon")} ${R.combo}er-Combo! Du bekommst einen Hinweis-Trank.</div>`; }
+    SND.play(crit ? "crit" : "correct"); setTimeout(() => SND.play("hit"), 120);
+    anim(document.getElementById("foesp"), "hurt"); anim(document.getElementById("mef"), "attack");
+    floatText(crit ? "KRITISCH! −2" : "−1", crit ? "crit" : "dmg");
+    floatText("+" + gain, "pts");
+    mentorSay(pick(R.mentor.ok));
+  } else {
+    R.combo = 0; R.errors++; R.hearts = Math.max(0, R.hearts - 1);
+    SND.play("wrong"); setTimeout(() => SND.play("hurt"), 150);
+    anim(document.getElementById("arena"), "shake"); anim(document.getElementById("mef"), "hurt");
+    anim(document.getElementById("foesp"), "attack2");
+    floatText("−1 ♥", "hurtf");
+    mentorSay(pick(R.mentor.bad));
+  }
+  updateHUD();
+  const ex = explanations(q, ok);
+  const over = R.hp <= 0, dead = R.hearts <= 0;
+  document.getElementById("task").querySelectorAll("button.gap,button.cm,button.opt,#check,#hintb,#healb").forEach((b) => b.disabled = true);
+  if (q.f === "c") document.getElementById("task").querySelectorAll(".opt").forEach((b) => { if (b.dataset.r === q.correct) b.classList.add("right"); else if (b.dataset.r === q.choice) b.classList.add("wrongopt"); });
+  const fb = document.getElementById("fb");
+  fb.className = "feedback show " + (ok ? "ok" : "bad");
+  fb.innerHTML = `
+    <div class="fb-h">${ok ? (crit ? "Kritischer Treffer!" : "Richtig!") : (reason || "Leider falsch.")}</div>
+    ${(!ok || q.f !== "c") ? `<div class="sol">${solutionHTML(q)}</div>` : ""}
+    ${!ok && q.f !== "c" ? `<div class="legend"><b class="c-ok">,</b> richtig <b class="c-miss">,</b> ${q.f === "a" ? "fehlt" : "war richtig"} <b class="c-bad">,</b> falsch</div>` : ""}
+    <ul class="ex">${ex.map((e) => `<li>${e}</li>`).join("")}</ul>
+    ${reward}
+    <button class="btn big" id="next">${dead ? "Weiter …" : over ? "Weiter ▶" : "Nächster Satz ▶"}</button>`;
+  const nx = document.getElementById("next");
+  nx.focus({ preventScroll: true });
+  fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  nx.onclick = () => {
+    SND.play("click");
+    if (dead) return screenDefeat();
+    if (over) return enemyDown();
+    nextQuestion();
+  };
+}
+function enemyDown() {
+  if (R.type === "end" && R.phase < 2) {
+    R.phase++; R.hearts = Math.min(R.maxHearts, R.hearts + 1); setEnemy();
+    const B = ENDBOSSES[R.order[R.phase]];
+    SND.play("roar");
+    setScreen(`<div class="panel intro bossintro wE center">
+      <div class="crumb">Endkampf · Phase ${R.phase + 1} von 3</div>
+      <h2>${pixelText(ENDBOSSES[R.order[R.phase - 1]].name + " fällt!", 3, "#7dff8a", "#0a2a10")}</h2>
+      <p>Doch da taucht schon der nächste Gegner auf …</p>
+      <div class="boss-stage">${spriteSVG(B.sp, 10, null, "bob")}</div>
+      <h3>${esc(B.name)}</h3><div class="bubble taunt">${esc(B.taunt)}</div>
+      <p>${spriteSVG("herz", 3, null, "icon")} Du bekommst ein Herz zurück.</p>
+      <button class="btn big danger" id="go">⚔ Weiterkämpfen</button></div>`, "intro-bg wE");
+    document.getElementById("go").onclick = () => { SND.play("click"); renderBattle(); nextQuestion(); };
+    return;
+  }
+  victory();
+}
+function victory() {
+  const id = R.id;
+  const stars = R.errors <= 1 ? 3 : R.errors <= 3 ? 2 : 1;
+  const prevStars = S.stars[id] || 0, prevBest = S.best[id] || 0;
+  S.stars[id] = Math.max(prevStars, stars);
+  S.best[id] = Math.max(prevBest, R.points);
+  let bonus = "";
+  if (R.errors === 0 && S.heal < 9) { S.heal++; bonus = `<div class="reward">${spriteSVG("heiltrank", 3, null, "icon")} Fehlerfrei! Du bekommst einen Heiltrank.</div>`; }
+  const firstEnd = id === "E" && !S.certDay;
+  if (id === "E" && !S.certDay) S.certDay = dayNum();
+  save();
+  stopTimer(); SND.stopMusic(); SND.play(R.type === "level" ? "win" : "bigwin");
+  const isBoss = R.type === "boss";
+  const next = ORDER[ORDER.indexOf(id) + 1];
+  const winText = isBoss ? BOSSES[id].win : R.type === "end" ? "Alle drei Anführer der Beistrichmonster sind besiegt!" : `${LEVELS[id].mon} ist besiegt!`;
+  setScreen(`
+    <div class="panel result center">
+      <div class="confetti">${Array.from({ length: 24 }, (_, i) => `<i style="left:${rnd(100)}%;animation-delay:${(i * 0.08).toFixed(2)}s;background:${pick(["#ffcf3f", "#ff5a7a", "#5ad0ff", "#7dff8a", "#c08aff"])}"></i>`).join("")}</div>
+      <h2>${pixelText(R.type === "level" ? "Sieg!" : "Boss besiegt!", 6, "#ffcf3f", "#5a2a1a")}</h2>
+      <p class="wintext">${esc(winText)}</p>
+      <div class="bigstars">${starsHTML(stars, 7)}</div>
+      <div class="statgrid">
+        <div><b>${R.points}</b><span>Punkte</span></div><div><b>${R.correct}/${R.asked}</b><span>richtig</span></div>
+        <div><b>${R.maxCombo}</b><span>beste Combo</span></div><div><b>${R.errors}</b><span>Fehler</span></div>
+      </div>
+      ${R.points > prevBest && prevBest > 0 ? `<div class="reward">Neuer Rekord für dieses Level!</div>` : ""}
+      ${bonus}
+      <div class="mentor-row">${spriteSVG(R.mentor.sp, 5)}<div class="bubble"><b>${esc(R.mentor.name)}:</b> ${esc(pick(R.mentor.win))}</div></div>
+      ${stars < 3 ? `<p class="small">Tipp: Mit höchstens einem Fehler gibt's drei Sterne.</p>` : ""}
+      <div class="row">
+        ${id === "E" ? `<button class="btn big" id="endstory">Weiter ▶</button>` : `${next ? `<button class="btn big" data-act="open" data-arg="${next}">Weiter: ${esc(next === "E" ? "Endkampf" : BOSSES[next] ? "Bosskampf" : "Level " + next)} ▶</button>` : ""}<button class="btn ghost" data-act="retry" data-arg="${id}">Nochmal spielen</button><button class="btn ghost" data-act="map">Zur Karte</button>`}
+      </div>
+    </div>`, "result-bg");
+  bindClicks();
+  const es = document.getElementById("endstory");
+  if (es) es.onclick = () => { SND.play("click"); SND.music("map"); screenStory(STORY_END, () => screenCert(true), firstEnd ? "Geschafft!" : "Nochmal geschafft!"); };
+  if (isBoss && !prevStars) setTimeout(() => toast(`Neue Welt freigeschaltet: <b>${esc(next === "E" ? "Die Turmspitze" : WORLDS[BOSSES[id].w].name)}</b>`), 900);
+}
+function screenDefeat() {
+  stopTimer(); SND.stopMusic(); SND.play("lose");
+  const m = R.mentor, id = R.id;
+  setScreen(`
+    <div class="panel result center defeat">
+      <h2>${pixelText("Besiegt!", 6, "#ff5a6a", "#2a0a10")}</h2>
+      <div class="boss-stage">${spriteSVG(R.enemy.sp, 8, R.enemy.pal, "bob")}</div>
+      <p><b>${esc(R.enemy.name)}</b> hat diesmal gewonnen. ${R.type === "end" ? "Der Endkampf startet von vorne." : "Das Level startet neu."}</p>
+      <div class="mentor-row">${spriteSVG(m.sp, 5)}<div class="bubble"><b>${esc(m.name)}:</b> ${esc(pick(m.bad))} Schau dir die Regeln noch einmal an und versuch's gleich nochmal!</div></div>
+      <div class="row"><button class="btn big" data-act="retry" data-arg="${id}">↻ Neu starten</button><button class="btn ghost" data-act="rulebook">📖 Regelbuch</button><button class="btn ghost" data-act="map">Zur Karte</button></div>
+    </div>`, "result-bg");
+  bindClicks();
+}
+
+/* ---------- Zertifikat ---------- */
+function screenCert(fromEnd) {
+  if (!S.certDay) return screenMap();
+  if (!S.name) {
+    const d = modal(`<h3>Dein Name fürs Zertifikat</h3><p>Der Name bleibt nur auf diesem Gerät.</p><input id="cn" class="inp" maxlength="40" placeholder="Vor- und Nachname"><div class="row"><button class="btn" id="cok">Zertifikat anzeigen</button></div>`);
+    d.querySelector("#cok").onclick = () => { const v = d.querySelector("#cn").value.trim(); if (!v) return; S.name = v.slice(0, 40); save(); screenCert(fromEnd); };
+    return;
+  }
+  const pts = totalPoints(), st = totalStars();
+  const code = certCode(S.name, pts, S.certDay, S.noTimer);
+  setScreen(`
+    <div class="cert-wrap">
+      <div class="cert" id="cert">
+        <div class="cert-top">${spriteSVG("beistrich", 5)}${pixelText("Zertifikat", 5, "#5a2a1a")}${spriteSVG("beistrich", 5)}</div>
+        <div class="cert-game">Schmelzpunkt – Der Fünfzehnte schlägt zurück</div>
+        <p>Hiermit wird bestätigt, dass</p>
+        <div class="cert-name">${esc(S.name)}</div>
+        <p>alle Beistrichmonster des 15. Bezirks besiegt und die gestohlenen Beistriche zurückgeholt hat.</p>
+        <div class="cert-av">${avatarSVG(S.avatar, 6)}</div>
+        <div class="cert-grid">
+          <div><span>Rang</span><b>${esc(rankName(st))}</b></div>
+          <div><span>Sterne</span><b>${st} / ${MAXSTARS}</b></div>
+          <div><span>Punkte</span><b>${pts.toLocaleString("de-AT")}</b></div>
+          <div><span>Endkampf gewonnen am</span><b>${dayStr(S.certDay)}</b></div>
+        </div>
+        <div class="cert-note ${S.noTimer ? "nt" : ""}">${S.noTimer ? "⏱ Bosskämpfe wurden (teilweise) ohne Zeitlimit gespielt." : "⏱ Alle Bosskämpfe wurden mit Zeitlimit gespielt."}</div>
+        <div class="cert-sign"><div>${spriteSVG("hexe", 3)}<span>Hexe Interpunktia</span></div><div>${spriteSVG("zauberer", 3)}<span>Meister Kommasius</span></div><div>${spriteSVG("oma", 3)}<span>Oma Strichhexe</span></div></div>
+        <div class="cert-code">Prüfcode: <b>${code}</b></div>
+      </div>
+      <p class="noprint small">Mach einen Screenshot oder drucke das Zertifikat aus und gib es bei deiner Lehrkraft ab.</p>
+      <div class="row noprint"><button class="btn" onclick="window.print()">🖨 Drucken</button><button class="btn ghost" data-act="map">Zur Karte</button></div>
+    </div>`, "cert-bg");
+  bindClicks();
+  if (fromEnd) SND.play("bigwin");
+}
+
+/* ---------- Modale Fenster ---------- */
+function showRulebook() {
+  const reached = Math.max(0, ...ORDER.map((id, i) => (isUnlocked(id) ? i : 0)));
+  const items = [];
+  ORDER.slice(0, reached + 1).forEach((id) => {
+    const L = LEVELS[id]; if (!L) return;
+    items.push(`<details><summary>Level ${id} · ${esc(L.t)}</summary>${L.falle ? falleCard(id) : (L.rules || [L.r]).map(ruleCard).join("")}</details>`);
+  });
+  modal(`<h2>📖 Regelbuch</h2><p class="small">Hier findest du alle Regeln, die du schon freigeschaltet hast. Grundlage: Amtliches Regelwerk der deutschen Rechtschreibung (Fassung 2024).</p>
+    <div class="rulebook">${items.join("")}</div><div class="row"><button class="btn" onclick="closeModal()">Schließen</button></div>`, "wide");
+}
+function showSaveCode() {
+  const code = makeSaveCode();
+  const d = modal(`<h2>💾 Speichercode</h2>
+    <p>Dein Fortschritt wird automatisch in diesem Browser gespeichert. Willst du auf einem <b>anderen Gerät</b> weiterspielen? Dann schreib dir diesen Code auf:</p>
+    <div class="savecode" id="sc">${code}</div>
+    <div class="row"><button class="btn small" id="cp">Kopieren</button></div>
+    <hr><p>Code von einem anderen Gerät laden:</p>
+    <input id="ci" class="inp mono" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+    <div class="row"><button class="btn" id="ld">Code laden</button><button class="btn ghost" onclick="closeModal()">Schließen</button></div>
+    <p class="small">Hinweis: Dein Name ist nicht im Code enthalten. Die Punkte werden auf die geschafften Level aufgeteilt.</p>`);
+  d.querySelector("#cp").onclick = () => { try { navigator.clipboard.writeText(code); toast("Kopiert!"); } catch (e) { toast("Bitte abschreiben."); } };
+  d.querySelector("#ld").onclick = () => loadCodeFrom(d.querySelector("#ci").value);
+}
+async function loadCodeFrom(v) {
+  const o = readSaveCode(v);
+  if (!o) { toast("Dieser Code ist ungültig. Bitte genau prüfen!"); SND.play("wrong"); return; }
+  if (S.started && !(await ask("Der aktuelle Spielstand auf diesem Gerät wird durch den Code ersetzt. Fortfahren?", "Code laden", "Abbrechen"))) return;
+  applySaveCode(o); SND.play("unlock"); toast("Spielstand geladen!");
+  if (!S.name) screenCreate(); else screenMap();
+}
+function showLoadCode() {
+  const d = modal(`<h2>Speichercode eingeben</h2><p>Gib den Code ein, den du auf einem anderen Gerät notiert hast.</p>
+    <input id="ci" class="inp mono" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+    <div class="row"><button class="btn" id="ld">Code laden</button><button class="btn ghost" onclick="closeModal()">Abbrechen</button></div>`);
+  d.querySelector("#ld").onclick = () => loadCodeFrom(d.querySelector("#ci").value);
+}
+function showSettings() {
+  const d = modal(`<h2>⚙ Einstellungen</h2>
+    <label class="switch"><input type="checkbox" id="s-m" ${S.music ? "checked" : ""}> Musik</label>
+    <label class="switch"><input type="checkbox" id="s-s" ${S.sfx ? "checked" : ""}> Soundeffekte</label>
+    <label class="switch"><input type="checkbox" id="s-t" ${S.timer ? "checked" : ""}> Zeitlimit in Bosskämpfen</label>
+    <p class="small">Ohne Zeitlimit kannst du dir in Bosskämpfen so viel Zeit nehmen, wie du brauchst. Das wird auf dem Zertifikat vermerkt.</p>
+    <hr>
+    <div class="row wrap">
+      ${S.started ? `<button class="btn small" id="s-name">Name ändern</button><button class="btn small" id="s-code">💾 Speichercode</button>` : ""}
+      <button class="btn small" id="s-teach">🔑 Lehrerbereich</button>
+      ${S.started ? `<button class="btn small danger" id="s-reset">Spielstand löschen</button>` : ""}
+    </div>
+    <div class="row"><button class="btn" onclick="closeModal()">Fertig</button></div>`);
+  d.querySelector("#s-m").onchange = (e) => { S.music = e.target.checked; SND.init(); SND.setMusic(S.music); save(); };
+  d.querySelector("#s-s").onchange = (e) => { S.sfx = e.target.checked; SND.sfxOn = S.sfx; SND.play("toggle"); save(); };
+  d.querySelector("#s-t").onchange = (e) => { S.timer = e.target.checked; save(); };
+  const q = (id, fn) => { const el = d.querySelector(id); if (el) el.onclick = fn; };
+  q("#s-name", () => {
+    const m = modal(`<h3>Name ändern</h3><input id="nn" class="inp" maxlength="40" value="${esc(S.name)}"><div class="row"><button class="btn" id="nok">Speichern</button></div>`);
+    m.querySelector("#nok").onclick = () => { S.name = m.querySelector("#nn").value.trim().slice(0, 40); save(); closeModal(); refresh(); };
+  });
+  q("#s-code", showSaveCode);
+  q("#s-teach", () => showTeacher(false));
+  q("#s-reset", async () => {
+    if (await ask("Willst du deinen gesamten Spielstand auf diesem Gerät löschen? Das kann nicht rückgängig gemacht werden.", "Ja, löschen", "Abbrechen")) {
+      const keep = { music: S.music, sfx: S.sfx }; S = Object.assign(defaultState(), keep); save(); screenTitle();
+    }
+  });
+}
+function refresh() { const c = app().className; if (c.includes("map")) screenMap(); }
+function showTeacher(unlocked) {
+  if (!unlocked) {
+    const d = modal(`<h2>🔑 Lehrerbereich</h2><p>Bitte den Lehrer-Code eingeben:</p><input id="tc" class="inp" type="password" autocomplete="off"><div class="row"><button class="btn" id="tok">Öffnen</button><button class="btn ghost" onclick="closeModal()">Abbrechen</button></div>`);
+    const go = () => { if (d.querySelector("#tc").value === LEHRERCODE) { SND.play("unlock"); showTeacher(true); } else { SND.play("wrong"); toast("Falscher Code."); } };
+    d.querySelector("#tok").onclick = go;
+    d.querySelector("#tc").onkeydown = (e) => { if (e.key === "Enter") go(); };
+    return;
+  }
+  const d = modal(`<h2>🔑 Lehrerbereich</h2>
+    <label class="switch"><input type="checkbox" id="ua" ${S.unlockAll ? "checked" : ""}> Alle Welten auf diesem Gerät freischalten</label>
+    <p class="small">Damit kann z. B. eine höhere Klasse gleich in Welt 3 einsteigen. Die Freischaltung wird auch im Speichercode übernommen.</p>
+    <hr><h3>Zertifikat prüfen</h3>
+    <input id="vn" class="inp" placeholder="Name wie auf dem Zertifikat" autocomplete="off">
+    <input id="vc" class="inp mono" placeholder="Prüfcode, z. B. AB12-C3D-EF45" autocomplete="off">
+    <div class="row"><button class="btn" id="vb">Prüfen</button></div>
+    <div id="vr"></div>
+    <hr><p class="small">Lehrer-Code und Zertifikats-Geheimnis kannst du ganz oben in der HTML-Datei ändern.</p>
+    <div class="row"><button class="btn ghost" onclick="closeModal()">Schließen</button></div>`, "wide");
+  d.querySelector("#ua").onchange = (e) => { S.unlockAll = e.target.checked; if (S.unlockAll) S.started = true; save(); toast(S.unlockAll ? "Alle Welten freigeschaltet." : "Freischaltung aufgehoben."); };
+  d.querySelector("#vb").onclick = () => {
+    const r = checkCert(d.querySelector("#vn").value, d.querySelector("#vc").value);
+    const out = d.querySelector("#vr");
+    if (!r) out.innerHTML = `<div class="vres bad">Der Prüfcode hat das falsche Format.</div>`;
+    else if (!r.ok) out.innerHTML = `<div class="vres bad">✗ Nicht gültig – Name und Prüfcode passen nicht zusammen.</div>`;
+    else out.innerHTML = `<div class="vres ok">✓ Gültiges Zertifikat<br>Punkte: <b>${r.pts.toLocaleString("de-AT")}</b><br>Endkampf gewonnen am: <b>${dayStr(r.day)}</b><br>Zeitlimit: <b>${r.nt ? "Bosskämpfe (teilweise) ohne Zeitlimit" : "immer mit Zeitlimit"}</b></div>`;
+  };
+}
+function showAbout() {
+  modal(`<h2>Über das Spiel</h2>
+    <p><b>Schmelzpunkt – Der Fünfzehnte schlägt zurück</b> ist ein Lernspiel zur Beistrichsetzung für die Oberstufe (5.–8. Klasse AHS, aufbauend bis zur Matura).</p>
+    <ul><li>4 Welten, 18 Level, 4 Bosskämpfe und ein Endkampf in drei Phasen</li><li>Drei Aufgabenarten: Beistriche setzen, falsche Beistriche entfernen, Regel bestimmen</li>
+    <li>Nur <b>verpflichtende</b> Beistriche – freigestellte Beistriche kommen nicht vor</li><li>Grundlage: Amtliches Regelwerk der deutschen Rechtschreibung, Fassung 2024 (u. a. Pflicht-Beistrich bei erweiterten Infinitivgruppen)</li>
+    <li>Kein Login, keine Datenübertragung – der Spielstand bleibt im Browser</li></ul>
+    <div class="row"><button class="btn" onclick="closeModal()">Schließen</button></div>`, "wide");
+}
+
+const ACTIONS = {
+  continue: () => (S.introSeen ? screenMap() : screenStory(STORY_INTRO, () => { S.introSeen = true; save(); screenMap(); }, "Die Geschichte beginnt")),
+  newgame: async () => {
+    if (S.started && !(await ask("Ein neues Spiel löscht deinen bisherigen Fortschritt auf diesem Gerät. Wirklich neu beginnen?", "Neu beginnen", "Abbrechen"))) return;
+    const keep = { music: S.music, sfx: S.sfx, timer: S.timer, unlockAll: S.unlockAll }; S = Object.assign(defaultState(), keep); save(); screenCreate();
+  },
+  loadcode: showLoadCode, settings: showSettings, about: showAbout, rulebook: showRulebook, savecode: showSaveCode,
+  map: () => screenMap(), cert: () => screenCert(false),
+  open: (id) => { if (!isUnlocked(id)) return; if (LEVELS[id]) screenLevelIntro(id); else if (BOSSES[id]) screenBossIntro(id); else screenEndIntro(); },
+  retry: (id) => { if (LEVELS[id]) startRun(id, pick(MENTORS).id); else if (BOSSES[id]) screenBossIntro(id); else screenEndIntro(); },
+};
+
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || document.getElementById("modal")) return;
+  const nx = document.getElementById("next"); if (nx) { e.preventDefault(); nx.click(); return; }
+  const ch = document.getElementById("check"); if (ch && !ch.disabled && document.activeElement && document.activeElement.tagName !== "INPUT") { e.preventDefault(); ch.click(); }
+});
+document.addEventListener("pointerdown", () => SND.init(), { once: true });
+
+/* ---------- Start ---------- */
+parsePools();
+load();
+SND.musicOn = S.music; SND.sfxOn = S.sfx;
+screenTitle();
+
+</script>
+</body>
+</html>
